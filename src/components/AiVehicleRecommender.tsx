@@ -102,7 +102,7 @@ export function AiVehicleRecommender() {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-maple-600/20 border border-maple-500/40 text-maple-300 text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            AI Vehicle &amp; Capacity Recommender • Powered by Gemini
+            AI Vehicle &amp; Capacity Recommender
           </span>
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
             <Snowflake className="w-3.5 h-3.5 text-sky-400" />
@@ -214,7 +214,7 @@ export function AiVehicleRecommender() {
                   </span>
                   {result?.engine === "gemini" && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[11px] font-semibold">
-                      <Sparkles className="w-3 h-3" /> Gemini Verified
+                      <Sparkles className="w-3 h-3" /> AI Verified
                     </span>
                   )}
                 </div>
