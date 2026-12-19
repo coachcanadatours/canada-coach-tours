@@ -26,6 +26,23 @@ export interface EmailDispatchResult {
   adminSent: boolean;
   customerSent: boolean;
   usedFallbackSender: boolean;
+  ccRecipients: string[];
+  error?: string;
+}
+
+export interface WebsiteEmailOptions {
+  to: string | string[];
+  subject: string;
+  html: string;
+  replyTo?: string;
+  extraCc?: string[];
+  allowDirectCcFallback?: boolean;
+}
+
+export interface WebsiteEmailResult {
+  sent: boolean;
+  usedFallbackSender: boolean;
+  ccRecipients: string[];
   error?: string;
 }
 
@@ -42,6 +59,126 @@ function formatTripMode(mode: EnquiryEmailPayload["tripMode"]): string {
   if (mode === "oneway") return "One-Way Charter";
   if (mode === "multiday") return "Multi-Day Tour";
   return "Round-Trip Charter";
+}
+
+export function getWebsiteCcEmails(excludeEmails: string[] = [], extraCc: string[] = []): string[] {
+  const envCc = process.env.RESEND_CC_EMAILS?.split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+
+  const baseCc = envCc && envCc.length > 0 ? envCc : [...SITE_CONFIG.notificationCcEmails];
+  const excluded = new Set(excludeEmails.map((e) => e.trim().toLowerCase()));
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const email of [...baseCc, ...extraCc]) {
+    const clean = email.trim();
+    const key = clean.toLowerCase();
+    if (!clean || excluded.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    result.push(clean);
+  }
+
+  return result;
+}
+
+/**
+ * Shared Resend sender for all website email forms.
+ * Always CCs remaxelite2023@gmail.com and acmrickaaz@gmail.com (or RESEND_CC_EMAILS).
+ */
+export async function sendWebsiteEmail(
+  options: WebsiteEmailOptions
+): Promise<WebsiteEmailResult> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const toList = Array.isArray(options.to) ? options.to : [options.to];
+  const ccRecipients = getWebsiteCcEmails(toList, options.extraCc);
+
+  if (!apiKey) {
+    return {
+      sent: false,
+      usedFallbackSender: false,
+      ccRecipients,
+      error: "RESEND_API_KEY is not configured",
+    };
+  }
+
+  const resend = new Resend(apiKey);
+  const configuredFrom =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    `Coach Canada Tours <${SITE_CONFIG.email}>`;
+  const fallbackFrom = "Coach Canada Tours <onboarding@resend.dev>";
+
+  try {
+    const primary = await resend.emails.send({
+      from: configuredFrom,
+      to: toList,
+      ...(ccRecipients.length > 0 ? { cc: ccRecipients } : {}),
+      ...(options.replyTo ? { replyTo: options.replyTo } : {}),
+      subject: options.subject,
+      html: options.html,
+    });
+
+    if (!primary.error) {
+      return { sent: true, usedFallbackSender: false, ccRecipients };
+    }
+
+    if (configuredFrom !== fallbackFrom) {
+      const fallback = await resend.emails.send({
+        from: fallbackFrom,
+        to: toList,
+        ...(ccRecipients.length > 0 ? { cc: ccRecipients } : {}),
+        ...(options.replyTo ? { replyTo: options.replyTo } : {}),
+        subject: options.subject,
+        html: options.html,
+      });
+
+      if (!fallback.error) {
+        return { sent: true, usedFallbackSender: true, ccRecipients };
+      }
+
+      // If Resend is still in sandbox/unverified-domain mode, deliver directly to any allowed CC inbox
+      if (options.allowDirectCcFallback) {
+        for (const ccEmail of ccRecipients) {
+          const directFallback = await resend.emails.send({
+            from: fallbackFrom,
+            to: [ccEmail],
+            ...(options.replyTo ? { replyTo: options.replyTo } : {}),
+            subject: options.subject,
+            html: options.html,
+          });
+          if (!directFallback.error) {
+            return {
+              sent: true,
+              usedFallbackSender: true,
+              ccRecipients: [ccEmail],
+              error: fallback.error.message,
+            };
+          }
+        }
+      }
+
+      return {
+        sent: false,
+        usedFallbackSender: true,
+        ccRecipients,
+        error: fallback.error.message,
+      };
+    }
+
+    return {
+      sent: false,
+      usedFallbackSender: false,
+      ccRecipients,
+      error: primary.error.message,
+    };
+  } catch (err) {
+    return {
+      sent: false,
+      usedFallbackSender: false,
+      ccRecipients,
+      error: err instanceof Error ? err.message : "Failed to send Resend email",
+    };
+  }
 }
 
 function buildAdminHtml(data: EnquiryEmailPayload): string {
@@ -186,82 +323,45 @@ function buildCustomerHtml(data: EnquiryEmailPayload): string {
 export async function sendEnquiryEmails(
   data: EnquiryEmailPayload
 ): Promise<EmailDispatchResult> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
+  if (!process.env.RESEND_API_KEY?.trim()) {
     return {
       configured: false,
       adminSent: false,
       customerSent: false,
       usedFallbackSender: false,
+      ccRecipients: getWebsiteCcEmails(),
       error: "RESEND_API_KEY is not configured",
     };
   }
 
-  const resend = new Resend(apiKey);
-  const configuredFrom =
-    process.env.RESEND_FROM_EMAIL?.trim() ||
-    `Coach Canada Tours <${SITE_CONFIG.email}>`;
   const dispatchTo = process.env.RESEND_TO_EMAIL?.trim() || SITE_CONFIG.email;
-  const fallbackFrom = "Coach Canada Tours <onboarding@resend.dev>";
-
   const adminSubject = `[${data.referenceNumber}] New Charter Quote: ${data.pickup} → ${data.destination} (${data.passengers} pax)`;
   const customerSubject = `Your Charter Quote Request (${data.referenceNumber}) — Coach Canada Tours`;
 
-  let adminSent = false;
-  let customerSent = false;
-  let usedFallbackSender = false;
-  let lastError: string | undefined;
-
-  try {
-    let adminResult = await resend.emails.send({
-      from: configuredFrom,
-      to: [dispatchTo],
+  const [adminResult, customerResult] = await Promise.all([
+    sendWebsiteEmail({
+      to: dispatchTo,
       replyTo: data.email,
       subject: adminSubject,
       html: buildAdminHtml(data),
-    });
-
-    if (adminResult.error && configuredFrom !== fallbackFrom) {
-      usedFallbackSender = true;
-      lastError = adminResult.error.message;
-      adminResult = await resend.emails.send({
-        from: fallbackFrom,
-        to: [dispatchTo],
-        replyTo: data.email,
-        subject: adminSubject,
-        html: buildAdminHtml(data),
-      });
-    }
-
-    if (adminResult.error) {
-      lastError = adminResult.error.message;
-    } else {
-      adminSent = true;
-    }
-
-    const customerFrom = usedFallbackSender ? fallbackFrom : configuredFrom;
-    const customerResult = await resend.emails.send({
-      from: customerFrom,
-      to: [data.email],
+      allowDirectCcFallback: true,
+    }),
+    sendWebsiteEmail({
+      to: data.email,
       replyTo: dispatchTo,
       subject: customerSubject,
       html: buildCustomerHtml(data),
-    });
-
-    if (customerResult.error) {
-      lastError = lastError ?? customerResult.error.message;
-    } else {
-      customerSent = true;
-    }
-  } catch (err) {
-    lastError = err instanceof Error ? err.message : "Failed to send Resend email";
-  }
+      allowDirectCcFallback: false,
+    }),
+  ]);
 
   return {
     configured: true,
-    adminSent,
-    customerSent,
-    usedFallbackSender,
-    error: lastError,
+    adminSent: adminResult.sent,
+    customerSent: customerResult.sent,
+    usedFallbackSender:
+      adminResult.usedFallbackSender || customerResult.usedFallbackSender,
+    ccRecipients: adminResult.ccRecipients,
+    error: adminResult.error ?? customerResult.error,
   };
 }

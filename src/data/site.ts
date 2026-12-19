@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
   phoneDisplay: "(416) 444-3000",
   phoneHref: "tel:+14164443000",
   email: "quotes@coachcanadatours.ca",
+  notificationCcEmails: ["remaxelite2023@gmail.com", "acmrickaaz@gmail.com"] as const,
   headquarters: {
     companyName: "Canada Tours Coach LTD",
     streetAddress: "1315 Pickering Parkway, Suite 300",
