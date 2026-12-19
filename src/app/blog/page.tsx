@@ -6,12 +6,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Canadian Charter Bus Blog & Travel Guides (2026 CAD Pricing & Itineraries)",
+  title: "Canadian Charter Bus Blog & Travel Guides (2026 Planning & Itineraries)",
   description:
-    "In-depth Canadian group travel guides: 2026 charter bus CAD price guide, wedding shuttle timelines, hockey team charters, winter safety standards & YYZ arrival checklists.",
+    "In-depth Canadian group travel guides: charter quote planning, wedding shuttle timelines, hockey team charters, winter safety standards & YYZ arrival checklists.",
   path: "/blog",
   keywords: [
-    "charter bus cost Canada 2026",
+    "charter bus planning Canada 2026",
     "Toronto to Niagara group guide",
     "Canadian winter coach bus safety",
     "hockey team charter bus Canada",
@@ -35,8 +35,8 @@ export default function BlogIndexPage() {
             Canadian Charter Bus Blog &amp; Group Travel Guides
           </h1>
           <p className="text-slate-300 mt-4 text-base sm:text-lg max-w-2xl">
-            Expert 2026 CAD pricing breakdowns, winter motorcoach safety standards, school field
-            trip checklists, and curated Canadian group itineraries.
+            Expert 2026 charter planning breakdowns, winter motorcoach safety standards, school
+            field trip checklists, and curated Canadian group itineraries.
           </p>
         </div>
       </section>

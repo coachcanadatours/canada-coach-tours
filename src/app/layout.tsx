@@ -27,12 +27,13 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Rent a luxury charter bus with driver anywhere in Canada. 56-passenger motorcoaches, minibuses & Sprinters across Toronto, Ottawa, Montreal, Vancouver & Calgary. Instant CAD quotes.",
+    "Rent a luxury charter bus with driver anywhere in Canada. 56-passenger motorcoaches, minibuses & Sprinters across Toronto, Ottawa, Montreal, Vancouver & Calgary. A subsidiary of Canada Tours Coach LTD.",
   keywords: [
     "coach bus hire Canada",
     "charter bus rental with driver Canada",
     "private bus charter Canada",
     "Coach Canada Tours",
+    "Canada Tours Coach LTD",
     "luxury motorcoach rental Canada",
   ],
   alternates: {

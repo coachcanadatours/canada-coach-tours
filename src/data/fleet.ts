@@ -1,3 +1,5 @@
+import { MEDIA } from "@/lib/media";
+
 export interface FleetVehicle {
   slug: string;
   name: string;
@@ -5,8 +7,7 @@ export interface FleetVehicle {
   capacity: string;
   passengerMin: number;
   passengerMax: number;
-  dailyRateCad: string;
-  hourlyRateCad: string;
+  quoteBadge: string;
   tagline: string;
   description: string;
   image: string;
@@ -28,13 +29,12 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     capacity: "56 Passengers",
     passengerMin: 40,
     passengerMax: 56,
-    dailyRateCad: "$1,550 – $2,400 CAD / day",
-    hourlyRateCad: "$195 – $235 CAD / hr",
+    quoteBadge: "Custom Quote",
     tagline:
       "Flagship highway touring coach built for long-distance Canadian travel, major conferences, and sports teams.",
     description:
       "Engineered for coast-to-coast comfort across Ontario, Quebec, British Columbia, and Alberta, our 56-passenger Prevost and MCI luxury motorcoaches combine whispering cabin acoustics with deep underfloor luggage bays, winter-grade climate control, onboard washrooms, and three-point seat belts at every seat.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     luggageCapacity: "56 large suitcases + carry-ons (underfloor pass-through bays)",
     washroom: true,
     wifiAndPower: true,
@@ -83,13 +83,12 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     capacity: "46–55 Passengers",
     passengerMin: 34,
     passengerMax: 55,
-    dailyRateCad: "$1,650 – $2,550 CAD / day",
-    hourlyRateCad: "$205 – $245 CAD / hr",
+    quoteBadge: "Executive Charter",
     tagline:
       "Upgraded leather-trimmed executive seating and conference tables for VIP corporate delegations and premium tours.",
     description:
       "Designed for board retreats, diplomatic delegations in Ottawa, and luxury corporate hospitality in Toronto, Montreal, and Vancouver, our 46–55 passenger executive coaches offer extra legroom, supple leather upholstery, hardwood-style flooring, and optional card/conference table configurations.",
-    image: "/images/fleet-executive-interior.jpg",
+    image: MEDIA.fleetExecutiveInterior,
     luggageCapacity: "50+ suitcases in spacious underfloor compartments",
     washroom: true,
     wifiAndPower: true,
@@ -138,13 +137,12 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     capacity: "24–33 Passengers",
     passengerMin: 15,
     passengerMax: 33,
-    dailyRateCad: "$950 – $1,650 CAD / day",
-    hourlyRateCad: "$145 – $185 CAD / hr",
+    quoteBadge: "Shuttle Ready",
     tagline:
       "Agile luxury mini-coach built for downtown shuttles, Niagara & Okanagan winery weddings, and mid-size teams.",
     description:
       "When your group is too large for vans yet wants nimble urban manoeuvrability through downtown Toronto, Old Montreal, or narrow winery lanes in Niagara-on-the-Lake, our 24–33 passenger luxury mini-coaches deliver full motorcoach polish in a compact footprint.",
-    image: "/images/fleet-minibus.jpg",
+    image: MEDIA.fleetMinibus,
     luggageCapacity: "24–30 medium suitcases in rear dedicated luggage compartment",
     washroom: false,
     wifiAndPower: true,
@@ -192,13 +190,12 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     capacity: "11–14 Passengers",
     passengerMin: 6,
     passengerMax: 14,
-    dailyRateCad: "$750 – $1,250 CAD / day",
-    hourlyRateCad: "$125 – $160 CAD / hr",
+    quoteBadge: "VIP Chauffeur",
     tagline:
       "Discreet Mercedes-Benz VIP transport for C-suite roadshows, private airport pickups, and boutique group excursions.",
     description:
       "Step aboard our high-roof Mercedes-Benz Sprinter executive vans for seamless VIP movement across Canadian financial districts, private FBO aviation terminals, and mountain resorts. Stand-up interior headroom, captain's seating, and whisper-quiet ride quality keep your leadership team productive.",
-    image: "/images/fleet-sprinter.jpg",
+    image: MEDIA.fleetSprinter,
     luggageCapacity: "12–14 suitcases in rear cargo compartment",
     washroom: false,
     wifiAndPower: true,
@@ -246,13 +243,12 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     capacity: "20–52 Passengers + 2 Wheelchairs",
     passengerMin: 10,
     passengerMax: 54,
-    dailyRateCad: "$1,150 – $2,400 CAD / day",
-    hourlyRateCad: "$160 – $235 CAD / hr",
+    quoteBadge: "AODA & ACA Compliant",
     tagline:
       "AODA- & ACA-compliant accessible motorcoaches and minibuses so every member of your group travels together with dignity.",
     description:
       "Inclusivity is built into our fleet. Coach Canada Tours maintains lift-equipped 52-passenger motorcoaches and 20–24 passenger accessible minibuses engineered to meet Accessibility for Ontarians with Disabilities Act (AODA) and Accessible Canada Act (ACA) standards across every major Canadian hub.",
-    image: "/images/fleet-accessible.jpg",
+    image: MEDIA.fleetAccessible,
     luggageCapacity: "Full underfloor luggage bays + mobility aid storage",
     washroom: true,
     wifiAndPower: true,
@@ -278,7 +274,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
       { label: "Compliance", value: "CSA D409, AODA (Ontario) & ACA federal standards" },
       { label: "Lift Capacity", value: "Up to 800 lb (363 kg) hydraulic platform lift" },
       { label: "Notice Needed", value: "Please advise wheelchair count at booking (no surcharge)" },
-      { label: "Pricing Policy", value: "Same transparent CAD rates as standard fleet" },
+      { label: "Booking Policy", value: "No discriminatory surcharge for accessible vehicles" },
     ],
     faqs: [
       {

@@ -1,3 +1,5 @@
+import { MEDIA } from "@/lib/media";
+
 export interface LocationHub {
   slug: string;
   city: string;
@@ -12,7 +14,7 @@ export interface LocationHub {
   image: string;
   airportCodes: string[];
   bilingualAvailable: boolean;
-  startingRateCad: string;
+  hubBadge: string;
   localLandmarks: string[];
   popularTripsFromCity: string[];
   whyChooseLocal: { title: string; description: string }[];
@@ -31,7 +33,7 @@ export const LOCATIONS: LocationHub[] = [
     navLabel: "Toronto / GTA",
     metaTitle: "Toronto Charter Bus Rental & Coach Hire (GTA, YYZ, YTZ) | Coach Canada Tours",
     metaDescription:
-      "Rent a luxury charter bus in Toronto & the GTA with driver. Serving Pearson (YYZ), Billy Bishop (YTZ), Metro Toronto Convention Centre & Niagara day trips. CAD quotes.",
+      "Rent a luxury charter bus in Toronto & the GTA with driver. Serving Pearson (YYZ), Billy Bishop (YTZ), Metro Toronto Convention Centre & Niagara day trips.",
     targetKeywords: [
       "Toronto charter bus rental",
       "coach bus hire Toronto GTA",
@@ -40,11 +42,11 @@ export const LOCATIONS: LocationHub[] = [
     ],
     heroHeadline: "Toronto & GTA Charter Bus Rentals With Professional Drivers",
     heroSubheadline:
-      "CVOR-certified 56-passenger motorcoaches, minibuses, and executive Sprinters across Downtown Toronto, Mississauga, Vaughan, Markham, Pearson (YYZ), and Billy Bishop (YTZ).",
-    image: "/images/fleet-sprinter.jpg",
+      "CVOR-certified 56-passenger motorcoaches, minibuses, and executive Sprinters across Downtown Toronto, Pickering, Mississauga, Vaughan, Markham, Pearson (YYZ), and Billy Bishop (YTZ).",
+    image: MEDIA.fleetSprinter,
     airportCodes: ["YYZ (Toronto Pearson)", "YTZ (Billy Bishop)", "YHM (Hamilton)"],
     bilingualAvailable: true,
-    startingRateCad: "From $155 CAD / hr",
+    hubBadge: "GTA Head Office Hub",
     localLandmarks: [
       "Metro Toronto Convention Centre (MTCC)",
       "Toronto Pearson International Airport (YYZ)",
@@ -74,7 +76,7 @@ export const LOCATIONS: LocationHub[] = [
       {
         title: "Top Ontario CVOR Safety Rating",
         description:
-          "Full Ministry of Transportation Ontario (MTO) compliance with rigorous preventive maintenance and $10M CAD liability coverage.",
+          "Full Ministry of Transportation Ontario (MTO) compliance backed by our Pickering Head Office (Canada Tours Coach LTD) and full commercial coverage.",
       },
     ],
     localCopySections: [
@@ -82,7 +84,7 @@ export const LOCATIONS: LocationHub[] = [
         heading: "Group Transportation Engineered for Greater Toronto Traffic & Venues",
         paragraphs: [
           "Coordinating a corporate conference at the Metro Toronto Convention Centre, an arena outing to Scotiabank Arena, or an international arrival at Toronto Pearson (YYZ) requires drivers who know every bus bay, Gardiner exit, and downtown staging regulation in the GTA.",
-          "Coach Canada Tours dispatches late-model 14-passenger Mercedes Sprinters, 24–33 passenger mini-coaches, and 56-passenger Prevost motorcoaches across Toronto, Mississauga, Brampton, Oakville, Vaughan, Markham, and Scarborough—all backed by upfront CAD quotes with no hidden fuel surprises.",
+          "Headquartered in the GTA in Pickering (Canada Tours Coach LTD), Coach Canada Tours dispatches late-model 14-passenger Mercedes Sprinters, 24–33 passenger mini-coaches, and 56-passenger Prevost motorcoaches across Toronto, Pickering, Durham Region, Mississauga, Brampton, Oakville, Vaughan, Markham, and Scarborough.",
         ],
       },
       {
@@ -95,9 +97,9 @@ export const LOCATIONS: LocationHub[] = [
     relatedRouteSlugs: ["toronto-to-niagara-falls", "toronto-to-montreal"],
     faqs: [
       {
-        question: "How much is a charter bus rental in Toronto?",
+        question: "How do I get a charter bus quote in Toronto & the GTA?",
         answer:
-          "Toronto charter bus rentals typically start at $155–$225 CAD/hour (with a 4- to 5-hour minimum) or $1,450–$2,300 CAD per full day for a 56-passenger motorcoach, depending on season, route, and wait time.",
+          "Share your pickup point, destination, travel date, and passenger headcount via our free quote form or call (416) 444-3000. Our GTA dispatch team will send a tailored, itemized quote promptly.",
       },
       {
         question: "Where do charter buses pick up at Toronto Pearson Airport (YYZ)?",
@@ -125,10 +127,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Ottawa–Gatineau Coach Charters & Bilingual Group Transport",
     heroSubheadline:
       "Trusted by Canadian school boards, federal government delegations, and event planners for Parliament Hill tours, Rogers Centre Ottawa conferences, and Ottawa Airport (YOW) transfers.",
-    image: "/images/dest-quebec.jpg",
+    image: MEDIA.destQuebec,
     airportCodes: ["YOW (Ottawa Macdonald-Cartier)"],
     bilingualAvailable: true,
-    startingRateCad: "From $145 CAD / hr",
+    hubBadge: "Bilingual Capital Hub",
     localLandmarks: [
       "Parliament Hill & National War Memorial",
       "Rogers Centre Ottawa (formerly Shaw Centre)",
@@ -179,7 +181,7 @@ export const LOCATIONS: LocationHub[] = [
       {
         question: "Are bilingual English/French drivers standard in Ottawa?",
         answer:
-          "Yes, bilingual drivers are readily available throughout Ottawa–Gatineau—just note your preference when requesting your free CAD quote.",
+          "Yes, bilingual drivers are readily available throughout Ottawa–Gatineau—just note your preference when requesting your free custom quote.",
       },
     ],
     geo: { lat: 45.4215, lng: -75.6972 },
@@ -202,10 +204,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Niagara Falls & Niagara-on-the-Lake Charter Bus Rentals",
     heroSubheadline:
       "From boutique wine-country wedding shuttles to 56-passenger sightseeing coaches at Horseshoe Falls and the Niagara Falls Convention Centre.",
-    image: "/images/dest-niagara.jpg",
+    image: MEDIA.destNiagara,
     airportCodes: ["YYZ (Toronto Pearson)", "YHM (Hamilton)", "BUF (Cross-Border Option)"],
     bilingualAvailable: true,
-    startingRateCad: "From $145 CAD / hr",
+    hubBadge: "Winery & Falls Hub",
     localLandmarks: [
       "Horseshoe Falls & Table Rock Welcome Centre",
       "Niagara City Cruises & Journey Behind the Falls",
@@ -271,10 +273,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Montreal Coach Hire With Fluently Bilingual Drivers",
     heroSubheadline:
       "CTQ-licensed luxury motorcoaches and minibuses serving Montréal-Trudeau (YUL), Palais des congrès de Montréal, Old Montreal, Mont-Tremblant, and Quebec City.",
-    image: "/images/dest-quebec.jpg",
+    image: MEDIA.destQuebec,
     airportCodes: ["YUL (Montréal-Trudeau)"],
     bilingualAvailable: true,
-    startingRateCad: "From $150 CAD / hr",
+    hubBadge: "Bilingual Quebec Hub",
     localLandmarks: [
       "Montréal-Pierre Elliott Trudeau International Airport (YUL)",
       "Palais des congrès de Montréal",
@@ -348,10 +350,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Quebec City Bilingual Charter Bus & Touring Coach Hire",
     heroSubheadline:
       "Explore UNESCO-listed Old Quebec, Montmorency Falls, Île d'Orléans, and Charlevoix with CTQ-certified motorcoaches and bilingual touring drivers.",
-    image: "/images/dest-quebec.jpg",
+    image: MEDIA.destQuebec,
     airportCodes: ["YQB (Québec City Jean Lesage)"],
     bilingualAvailable: true,
-    startingRateCad: "From $145 CAD / hr",
+    hubBadge: "Old Quebec & Port Hub",
     localLandmarks: [
       "Old Quebec (Vieux-Québec) & Château Frontenac",
       "Port of Québec Cruise Terminal",
@@ -417,10 +419,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Vancouver Charter Bus Rentals for YVR, Cruise Terminals & Whistler",
     heroSubheadline:
       "BC Passenger Transportation Board-licensed motorcoaches and minibuses serving Metro Vancouver, YVR Airport, Canada Place cruise piers, Victoria, and the Sea-to-Sky corridor.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     airportCodes: ["YVR (Vancouver International)", "YXX (Abbotsford)"],
     bilingualAvailable: true,
-    startingRateCad: "From $160 CAD / hr",
+    hubBadge: "West Coast & Cruise Hub",
     localLandmarks: [
       "Vancouver International Airport (YVR)",
       "Canada Place Cruise Ship Terminal & Vancouver Convention Centre",
@@ -493,10 +495,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Whistler Private Group Shuttles & Mountain Resort Charters",
     heroSubheadline:
       "Winter-certified motorcoaches, luxury minibuses, and AWD executive Sprinters connecting Whistler Village, Creekside, and YVR Airport year-round.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     airportCodes: ["YVR (Vancouver International)"],
     bilingualAvailable: false,
-    startingRateCad: "From $1,150 CAD / transfer",
+    hubBadge: "Sea-to-Sky Alpine Hub",
     localLandmarks: [
       "Whistler Village & Whistler Conference Centre",
       "Whistler Blackcomb Gondola & Creekside",
@@ -562,10 +564,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Victoria & Vancouver Island Private Charter Bus Rentals",
     heroSubheadline:
       "Reliable touring motorcoaches and minibuses serving Victoria's Inner Harbour, Victoria Conference Centre, Butchart Gardens, Cowichan Valley wineries, and YYJ Airport.",
-    image: "/images/fleet-minibus.jpg",
+    image: MEDIA.fleetMinibus,
     airportCodes: ["YYJ (Victoria International)", "Swartz Bay Ferry Terminal"],
     bilingualAvailable: false,
-    startingRateCad: "From $150 CAD / hr",
+    hubBadge: "Vancouver Island Hub",
     localLandmarks: [
       "Victoria Conference Centre & Fairmont Empress",
       "The Butchart Gardens",
@@ -631,10 +633,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Calgary Charter Bus Rentals for YYC, Stampede & Rocky Mountain Trips",
     heroSubheadline:
       "Alberta NSC-certified luxury coaches and minibuses serving Calgary International Airport (YYC), BMO Centre, downtown corporate towers, Banff, Lake Louise, and Jasper.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     airportCodes: ["YYC (Calgary International)"],
     bilingualAvailable: false,
-    startingRateCad: "From $155 CAD / hr",
+    hubBadge: "Rockies Gateway Hub",
     localLandmarks: [
       "Calgary International Airport (YYC)",
       "BMO Centre at Stampede Park",
@@ -707,10 +709,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Banff, Canmore & Lake Louise Private Charter Bus Rentals",
     heroSubheadline:
       "Licensed Rocky Mountain touring coaches and wedding shuttles connecting Banff Ave, Fairmont Banff Springs, Lake Louise, Sunshine Village, and Calgary Airport (YYC).",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     airportCodes: ["YYC (Calgary International)"],
     bilingualAvailable: false,
-    startingRateCad: "From $1,250 CAD / day",
+    hubBadge: "Canadian Rockies Hub",
     localLandmarks: [
       "Fairmont Banff Springs & Banff Centre for Arts and Creativity",
       "Lake Louise Shoreline & Fairmont Chateau Lake Louise",
@@ -776,10 +778,10 @@ export const LOCATIONS: LocationHub[] = [
     heroHeadline: "Edmonton Charter Bus Rentals for Corporate, Sports & Jasper Tours",
     heroSubheadline:
       "Winter-hardened 56-passenger coaches, minibuses, and crew shuttles serving Edmonton, YEG Airport, Rogers Place, University of Alberta, and Jasper National Park.",
-    image: "/images/fleet-executive-interior.jpg",
+    image: MEDIA.fleetExecutiveInterior,
     airportCodes: ["YEG (Edmonton International)"],
     bilingualAvailable: false,
-    startingRateCad: "From $150 CAD / hr",
+    hubBadge: "Northern Alberta Hub",
     localLandmarks: [
       "Edmonton International Airport (YEG)",
       "Edmonton Convention Centre & ICE District / Rogers Place",

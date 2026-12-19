@@ -13,7 +13,7 @@ export default function NotFound() {
         </h1>
         <p className="text-slate-600">
           The page you are looking for may have moved. Explore our Canadian charter bus hubs, fleet,
-          or request a free CAD quote below.
+          or request a free custom quote below.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
@@ -26,7 +26,7 @@ export default function NotFound() {
             href="/quote"
             className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold text-sm transition-colors"
           >
-            Get a Free CAD Quote <ArrowRight className="w-4 h-4" />
+            Get a Free Quote <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

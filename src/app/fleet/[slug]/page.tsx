@@ -25,8 +25,8 @@ export async function generateMetadata({
   const vehicle = getFleetBySlug(slug);
   if (!vehicle) return {};
   return buildPageMetadata({
-    title: `${vehicle.name} Rental Canada (CAD Rates & Specs) | Coach Canada Tours`,
-    description: `${vehicle.tagline} Typical rate: ${vehicle.dailyRateCad}. Serving Toronto, Ottawa, Montreal, Vancouver, Calgary & nationwide.`,
+    title: `${vehicle.name} Rental Canada (Specs & Amenities) | Coach Canada Tours`,
+    description: `${vehicle.tagline} Serving Toronto, Pickering, Ottawa, Montreal, Vancouver, Calgary & nationwide.`,
     path: `/fleet/${vehicle.slug}`,
     image: vehicle.image,
   });
@@ -53,7 +53,6 @@ export default async function FleetDetailPage({
       name: `${vehicle.name} Charter Rental Canada`,
       description: vehicle.description,
       urlPath: `/fleet/${vehicle.slug}`,
-      priceRange: vehicle.dailyRateCad,
     }),
     buildFaqSchema(vehicle.faqs),
   ];
@@ -73,7 +72,7 @@ export default async function FleetDetailPage({
                   {vehicle.capacity}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-maple-600/20 border border-maple-500/40 text-maple-300 text-xs font-semibold">
-                  {vehicle.dailyRateCad}
+                  {vehicle.quoteBadge}
                 </span>
               </div>
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
@@ -87,7 +86,7 @@ export default async function FleetDetailPage({
                   href={`/quote?fleet=${vehicle.slug}`}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold shadow-md transition-colors"
                 >
-                  Quote This Vehicle (CAD)
+                  Request a Free Quote
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -165,10 +164,8 @@ export default async function FleetDetailPage({
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-slate-500 font-medium">Indicative Hourly</dt>
-                  <dd className="text-maple-600 font-bold text-right">
-                    {vehicle.hourlyRateCad}
-                  </dd>
+                  <dt className="text-slate-500 font-medium">Charter Quotes</dt>
+                  <dd className="text-maple-600 font-bold text-right">Custom per Itinerary</dd>
                 </div>
               </dl>
             </div>

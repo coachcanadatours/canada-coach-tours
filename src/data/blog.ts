@@ -1,3 +1,5 @@
+import { MEDIA } from "@/lib/media";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -25,56 +27,56 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "how-much-does-it-cost-to-rent-a-charter-bus-in-canada-2026-price-guide",
-    title: "How Much Does It Cost to Rent a Charter Bus in Canada? (2026 Price Guide)",
+    title: "How Much Does It Cost to Rent a Charter Bus in Canada? (2026 Planning Guide)",
     category: "Pricing & Planning Guides",
     publishedAt: "2026-01-15",
     updatedAt: "2026-10-12",
     readingTime: "7 min read",
     author: { name: "Marc-Antoine Gagnon", role: "Director of Charter Operations" },
     excerpt:
-      "Transparent 2026 CAD rate benchmarks for 56-passenger motorcoaches, 24–33 passenger minibuses, and 14-passenger Sprinters across Toronto, Montreal, Vancouver, and Calgary.",
-    metaTitle: "Charter Bus Rental Cost in Canada (2026 CAD Price Guide) | Coach Canada Tours",
+      "Understand how Canadian charter bus quotes are structured across Toronto, Montreal, Vancouver, and Calgary—including hourly, daily, and per-kilometre billing factors.",
+    metaTitle: "How Charter Bus Quotes Work in Canada (2026 Guide) | Coach Canada Tours",
     metaDescription:
-      "See real 2026 CAD pricing for renting a charter bus in Canada. Hourly vs. daily rates, per-kilometre costs, seasonality, driver lodging & how to save on group quotes.",
-    image: "/images/hero-motorcoach.jpg",
+      "Learn how charter bus rental quotes are calculated in Canada: hourly vs. daily vs. per-kilometre models, seasonality, driver lodging & smart group planning tips.",
+    image: MEDIA.heroMotorcoach,
     keyTakeaways: [
-      "56-passenger luxury motorcoaches average $1,550–$2,400 CAD/day or $195–$235 CAD/hour (4–5 hr minimum).",
-      "24–33 passenger minibuses average $950–$1,650 CAD/day, ideal for local wedding and airport loops.",
-      "Per-person costs on a full 56-seat coach often drop under $35–$45 CAD per traveller for day trips.",
-      "Booking 8–16 weeks ahead avoids peak Canadian summer, school-trip, and winter ski surcharges.",
+      "Canadian charter quotes are customized by vehicle tier, hours or kilometres travelled, departure hub, and season.",
+      "Right-sizing between a 14-passenger Sprinter, 24–33 passenger minibus, and 56-passenger motorcoach maximizes group value.",
+      "Booking 8–16 weeks ahead helps secure prime fleet availability during peak Canadian summer, school-trip, and winter ski seasons.",
+      "Always request an itemized, all-inclusive written quote so tolls, permits, and driver lodging are crystal clear upfront.",
     ],
     sections: [
       {
-        heading: "2026 Canadian Charter Bus Price Breakdown (CAD)",
+        heading: "How Canadian Charter Bus Quotes Are Structured",
         paragraphs: [
-          "Whether you are pricing a downtown Toronto conference shuttle, a Niagara-on-the-Lake wedding, or a multi-day Canadian Rockies tour, Canadian charter bus rates are quoted in Canadian dollars (CAD) using one of three billing models: hourly, daily flat rate, or per-kilometre for long highway runs.",
-          "Because fuel costs, provincial insurance, and commercial driver wages vary slightly between Ontario, Quebec, British Columbia, and Alberta, always compare itemized all-in CAD quotes rather than headline hourly teasers.",
+          "Whether you are organizing a downtown Toronto conference shuttle, a Niagara-on-the-Lake wedding, or a multi-day Canadian Rockies tour, Canadian charter bus quotes are calculated using one of three transparent models: hourly for local shuttles, daily flat rates for full-day itineraries, or per-kilometre for long intercity highway runs.",
+          "Because fuel costs, provincial licensing, and route logistics vary across Ontario, Quebec, British Columbia, and Alberta, requesting a tailored quote for your exact dates and stops always yields the most accurate figure.",
         ],
         bullets: [
-          "56-Passenger Luxury Motorcoach: $195–$235 CAD/hr | $1,550–$2,400 CAD/day | $4.20–$5.50 CAD/km",
-          "46–55 Passenger Executive Coach: $205–$245 CAD/hr | $1,650–$2,550 CAD/day",
-          "24–33 Passenger Minibus / Mini-Coach: $145–$185 CAD/hr | $950–$1,650 CAD/day",
-          "14-Passenger Executive Sprinter Van: $125–$160 CAD/hr | $750–$1,250 CAD/day",
+          "56-Passenger Luxury Motorcoach: Ideal for large delegations, long highway runs, hockey teams, and multi-day tours.",
+          "46–55 Passenger Executive Coach: Upgraded leather cabin and hospitality tables for VIP corporate groups.",
+          "24–33 Passenger Minibus / Mini-Coach: Nimble urban and winery shuttle loops for mid-size groups.",
+          "14-Passenger Executive Sprinter Van: Discreet chauffeur service for C-suite roadshows and private airport pickups.",
         ],
       },
       {
         heading: "What Factors Move Your Charter Quote Up or Down?",
         paragraphs: [
-          "Seasonality is the single largest cost driver across Canada. May and June see intense demand from Ontario and Quebec school board trips to Ottawa and Old Quebec; July–September peaks with Banff, Jasper, Vancouver cruise, and Niagara tourism; and winter weekends spike on ski corridors to Whistler, Banff, and Mont-Tremblant.",
+          "Seasonality is the single largest demand driver across Canada. May and June see intense demand from Ontario and Quebec school board trips to Ottawa and Old Quebec; July–September peaks with Banff, Jasper, Vancouver cruise, and Niagara tourism; and winter weekends spike on ski corridors to Whistler, Banff, and Mont-Tremblant.",
           "Other key line items include deadhead distance (empty kilometres from the nearest depot to your pickup), highway tolls (such as Ontario's Highway 407 ETR), Parks Canada or municipal bus parking fees, applicable provincial taxes (HST/GST/QST), and a private hotel room for your driver on overnight trips.",
         ],
       },
       {
-        heading: "5 Smart Ways Canadian Groups Lower Per-Traveller Costs",
+        heading: "5 Smart Ways Canadian Groups Optimize Their Charter Budget",
         paragraphs: [
-          "Right-sizing your vehicle is the fastest win: paying for a 56-seat motorcoach for 22 people wastes budget unless you carry bulky hockey or ski gear. Booking Tuesday–Thursday departures instead of Saturdays, consolidating pickup stops, and finalizing your itinerary early all lock in lower CAD rates.",
+          "Right-sizing your vehicle is the fastest win: choose a 24–33 passenger minibus for smaller groups unless you carry bulky hockey or ski gear. Booking Tuesday–Thursday departures instead of Saturdays, consolidating pickup stops, and finalizing your itinerary early all help secure your ideal fleet.",
         ],
       },
     ],
     relatedLinks: [
       { label: "Explore 56-Passenger Motorcoaches", href: "/fleet/56-passenger-luxury-motorcoach" },
       { label: "Toronto Charter Bus Rentals", href: "/locations/toronto-charter-bus" },
-      { label: "Request an Instant Free CAD Quote", href: "/quote" },
+      { label: "Request a Free Custom Quote", href: "/quote" },
     ],
   },
   {
@@ -86,11 +88,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readingTime: "6 min read",
     author: { name: "Sarah Lindholm", role: "Senior Fleet Logistics Planner" },
     excerpt:
-      "Compare luggage bays, washrooms, turning radius, and per-person CAD value between a 56-passenger highway motorcoach and a 24–33 passenger mini-coach.",
+      "Compare luggage bays, washrooms, turning radius, and comfort features between a 56-passenger highway motorcoach and a 24–33 passenger mini-coach.",
     metaTitle: "56-Passenger Coach vs. Minibus: Group Bus Comparison | Coach Canada Tours",
     metaDescription:
-      "Not sure whether to book a 56-passenger luxury motorcoach or a 24–33 passenger minibus in Canada? Compare luggage space, washrooms, access & pricing.",
-    image: "/images/fleet-minibus.jpg",
+      "Not sure whether to book a 56-passenger luxury motorcoach or a 24–33 passenger minibus in Canada? Compare luggage space, washrooms, venue access & amenities.",
+    image: MEDIA.fleetMinibus,
     keyTakeaways: [
       "Choose a 56-passenger motorcoach for trips over 2 hours, groups over 30, or luggage-heavy hockey/ski trips.",
       "Choose a 24–33 passenger mini-coach for winery estates, downtown wedding loops, and airport transfers under 25 people.",
@@ -126,15 +128,15 @@ export const BLOG_POSTS: BlogPost[] = [
     readingTime: "5 min read",
     author: { name: "Marc-Antoine Gagnon", role: "Director of Charter Operations" },
     excerpt:
-      "Protect your group from hidden fees and unvetted brokers by asking these six essential safety, licensing, and CAD billing questions before signing any charter contract.",
+      "Protect your group from hidden fees and unvetted brokers by asking these six essential safety, licensing, and transparency questions before signing any charter contract.",
     metaTitle: "6 Questions to Ask Before Booking a Charter Bus in Canada | Coach Canada Tours",
     metaDescription:
-      "Learn the 6 vital questions Canadian event planners and school boards ask before requesting a coach bus quote: CVOR/NSC ratings, $10M insurance, winter tires & CAD fees.",
-    image: "/images/fleet-executive-interior.jpg",
+      "Learn the 6 vital questions Canadian event planners and school boards ask before requesting a coach bus quote: CVOR/NSC ratings, insurance, winter tires & terms.",
+    image: MEDIA.fleetExecutiveInterior,
     keyTakeaways: [
       "Verify the carrier's provincial CVOR (ON), CTQ (QC), or federal NSC safety certificate.",
-      "Confirm a minimum $10 million CAD commercial auto liability insurance certificate.",
-      "Ask whether driver gratuity, HST/GST, highway tolls, and airport staging fees are itemized.",
+      "Confirm full commercial auto liability insurance certificates naming your event or venue.",
+      "Ask whether highway tolls, airport staging permits, and applicable provincial taxes are clearly itemized.",
     ],
     sections: [
       {
@@ -144,9 +146,9 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "2. Is Our Quote 100% All-Inclusive in CAD?",
+        heading: "2. Is Our Written Quote Clear and Itemized?",
         paragraphs: [
-          "Some international brokerage sites quote in USD and bury fuel surcharges, airport commercial access fees, or Highway 407 tolls in fine print. Always request a written CAD breakdown covering vehicle time, kilometres, taxes, and any parking/permit estimates.",
+          "Some international brokerage sites hide fuel surcharges, airport commercial access fees, or Highway 407 tolls in fine print. Always request a written Canadian breakdown covering vehicle time, kilometres, taxes, and any parking/permit estimates.",
         ],
         bullets: [
           "3. What model year and exact amenities (Wi-Fi, 3-point seat belts, washroom) are confirmed?",
@@ -159,7 +161,7 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedLinks: [
       { label: "Our Safety Standards & Bilingual Drivers", href: "/about" },
       { label: "School Trips & Campus Shuttles", href: "/services/school-trips-campus-shuttles" },
-      { label: "Get a Transparent CAD Quote", href: "/quote" },
+      { label: "Request a Free Custom Quote", href: "/quote" },
     ],
   },
   {
@@ -175,7 +177,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "When to Book a Wedding Shuttle in Ontario or BC | Coach Canada Tours",
     metaDescription:
       "Planning a wedding in Niagara-on-the-Lake, Muskoka, Okanagan or Whistler? Discover when to reserve your wedding shuttle bus and how to calculate seating.",
-    image: "/images/fleet-minibus.jpg",
+    image: MEDIA.fleetMinibus,
     keyTakeaways: [
       "Reserve 6–9 months ahead for Saturday weddings between May and October in Ontario and BC.",
       "Plan shuttle seating for roughly 75–85% of guests staying in hotel blocks.",
@@ -215,7 +217,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "Toronto to Niagara Falls & NOTL Group Day Trip Guide | Coach Canada Tours",
     metaDescription:
       "Plan the perfect private charter bus day trip from Toronto to Niagara Falls and Niagara-on-the-Lake. Hour-by-hour schedule, bus staging tips & winery stops.",
-    image: "/images/dest-niagara.jpg",
+    image: MEDIA.destNiagara,
     keyTakeaways: [
       "Depart downtown Toronto by 8:00 AM to beat QEW traffic and arrive at Horseshoe Falls before tour crowds peak.",
       "Pair morning waterfall cruises with an afternoon heritage stroll and wine tasting in Niagara-on-the-Lake.",
@@ -257,7 +259,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "Corporate Ski Retreat Bus Routes: Banff, Whistler & Tremblant | Coach Canada Tours",
     metaDescription:
       "Plan a Canadian corporate ski offsite with winter-ready charter buses from Calgary to Banff, Vancouver to Whistler, and Montreal to Mont-Tremblant.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     keyTakeaways: [
       "YYC to Banff (1 hr 45 min) offers the fastest airport-to-alpine transfer in Western Canada.",
       "YVR to Whistler (2 hrs 15 min) pairs coastal luxury with North America's largest ski terrain.",
@@ -301,7 +303,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "Top 10 School Field Trips in Southern Ontario + Bus Planning | Coach Canada Tours",
     metaDescription:
       "Discover the top 10 educational field trips in Southern Ontario and learn how teachers organize CVOR-compliant, seat-belt-equipped highway charter buses.",
-    image: "/images/dest-quebec.jpg",
+    image: MEDIA.destQuebec,
     keyTakeaways: [
       "Highway motorcoaches are required by most Ontario school boards for trips exceeding 1–2 hours each way.",
       "Always verify carrier CVOR safety rating, 3-point seat belts, and driver Vulnerable Sector Screening.",
@@ -352,7 +354,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "Canadian Winter Charter Bus Safety Standards & Amenities | Coach Canada Tours",
     metaDescription:
       "How modern Canadian charter buses handle sub-zero snowstorms safely. Explore winter tires, ESC, heated interiors, and Transport Canada driver duty rules.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     keyTakeaways: [
       "Commercial motorcoaches offer far higher mass, stability, and winter-trained operators than rental car convoys.",
       "Quebec (Dec 1 – Mar 15) and BC mountain highways (Oct 1 – Apr 30) enforce strict winter tire/chain compliance.",
@@ -392,7 +394,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "Why Canadian Hockey Teams Choose Private Motorcoach Charters | Coach Canada Tours",
     metaDescription:
       "Discover why Minor AAA, Junior A, OHL & U SPORTS hockey teams prefer private charter buses over flying across Ontario, Quebec & Alberta.",
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     keyTakeaways: [
       "Underfloor bays swallow 25+ hockey bags, goalie pads, and stick bags with zero airline oversized fees.",
       "Direct hotel-to-arena service eliminates airport security lines, layovers, and lost stick bags.",
@@ -400,10 +402,10 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     sections: [
       {
-        heading: "The Real Cost of Flying vs. Chartering a Hockey Bus in Canada",
+        heading: "The Real Advantage of Chartering a Hockey Bus vs. Flying in Canada",
         paragraphs: [
           "For regional rivalries—Toronto to Ottawa, Montreal to Quebec City, or Calgary to Edmonton—flying a 25-player roster plus coaches and trainers rarely saves time once you count airport check-in, oversize goalie-bag screening, and rental-bus transfers at both ends.",
-          "A single 56-passenger motorcoach often costs 40% to 60% less than group airfare, eliminates lost-gear nightmares on tournament mornings, and keeps the entire squad resting, hydrating, and bonding under one roof.",
+          "A single 56-passenger motorcoach simplifies tournament logistics, eliminates lost-gear nightmares on game mornings, and keeps the entire squad resting, hydrating, and bonding under one roof.",
         ],
       },
       {
@@ -432,7 +434,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "Toronto Pearson (YYZ) Airport Group Transfer Checklist | Coach Canada Tours",
     metaDescription:
       "Coordinating group arrivals at Toronto Pearson (YYZ)? Follow this step-by-step charter bus checklist covering Terminal 1 & 3 bus bays, CBSA timing & luggage.",
-    image: "/images/fleet-sprinter.jpg",
+    image: MEDIA.fleetSprinter,
     keyTakeaways: [
       "Allow 45 min after domestic landing and 75–90 min after international CBSA customs at YYZ.",
       "Provide flight numbers and an on-the-ground group leader mobile number to dispatch 48 hours prior.",
@@ -457,7 +459,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "3. Final passenger count plus oversized luggage (ski tubes, golf bags, trade-show booths).",
           "4. Primary & backup group leader cell phone numbers reachable on Canadian networks.",
           "5. Decision on curbside call-in vs. inside arrivals Meet-and-Greet signage.",
-          "6. Exact downtown Toronto, Mississauga, or Niagara hotel drop-off address and porte-cochère clearance.",
+          "6. Exact downtown Toronto, Pickering, Mississauga, or Niagara hotel drop-off address and porte-cochère clearance.",
           "7. Contingency window if delegates arrive across staggered flights (we recommend 45–60 min wave shuttles).",
         ],
       },

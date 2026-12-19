@@ -7,20 +7,24 @@ import {
   CheckCircle2,
   ArrowRight,
   Award,
+  MapPin,
+  Phone,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { MEDIA } from "@/lib/media";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildFaqSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "About Coach Canada Tours | Safety Standards, Bilingual Drivers & FAQs",
+  title: "About Coach Canada Tours | Canada Tours Coach LTD Safety, Bilingual Drivers & FAQs",
   description:
-    "Learn why Canadian event planners, school boards, and sports teams trust Coach Canada Tours: CVOR/CTQ/NSC compliance, $10M insurance, bilingual EN/FR drivers & AODA fleet.",
+    "Coach Canada Tours is a subsidiary of Canada Tours Coach LTD in Pickering, ON. Learn about our CVOR/CTQ/NSC compliance, bilingual EN/FR drivers & AODA fleet.",
   path: "/about",
   keywords: [
     "Coach Canada Tours about",
+    "Canada Tours Coach LTD",
     "CVOR NSC certified charter bus Canada",
     "bilingual charter bus drivers Canada",
     "wheelchair accessible motorcoach Canada",
@@ -45,13 +49,17 @@ export default function AboutPage() {
       <section className="bg-navy-950 text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={breadcrumbs} light />
+          <span className="inline-block px-3 py-1 rounded-full bg-maple-600/20 border border-maple-500/40 text-maple-300 text-xs font-bold uppercase tracking-wider mb-4">
+            {SITE_CONFIG.subsidiaryNotice}
+          </span>
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl max-w-3xl leading-tight">
             Built for Canadian Highways, Safety Compliance &amp; Bilingual Hospitality
           </h1>
           <p className="text-slate-300 mt-4 text-base sm:text-lg max-w-2xl">
-            For over 25 years, Coach Canada Tours has connected travellers across Ontario, Quebec,
-            British Columbia, and Alberta with licensed motorcoach carriers, rigorously vetted
-            drivers, and transparent CAD quotes.
+            Operating as a proud subsidiary of <strong className="text-white">{SITE_CONFIG.parentCompany}</strong>{" "}
+            from our Pickering, Ontario Head Office, Coach Canada Tours connects travellers across
+            Ontario, Quebec, British Columbia, and Alberta with licensed motorcoach carriers and
+            rigorously vetted drivers.
           </p>
         </div>
       </section>
@@ -64,7 +72,7 @@ export default function AboutPage() {
               {
                 icon: ShieldCheck,
                 title: "CVOR, CTQ & NSC Certified",
-                desc: "Every carrier passes federal National Safety Code (NSC), Ontario CVOR, and Quebec CTQ audits with $10M CAD liability coverage.",
+                desc: "Every carrier passes federal National Safety Code (NSC), Ontario CVOR, and Quebec CTQ audits with full commercial liability coverage.",
               },
               {
                 icon: Globe,
@@ -79,7 +87,7 @@ export default function AboutPage() {
               {
                 icon: Accessibility,
                 title: "AODA & ACA Accessible",
-                desc: "Hydraulic wheelchair-lift motorcoaches and minibuses with Q'Straint tie-downs available at zero discriminatory surcharge.",
+                desc: "Hydraulic wheelchair-lift motorcoaches and minibuses with Q'Straint tie-downs available with no discriminatory surcharge.",
               },
             ].map((pillar) => (
               <div
@@ -112,7 +120,7 @@ export default function AboutPage() {
                   "Mandatory pre-trip and post-trip mechanical safety inspections logged digitally",
                   "Vulnerable Sector Screening (VSS) cleared operators for all K–12 school board trips",
                   "Real-time 24/7 GPS fleet tracking and Canadian roadside backup dispatch",
-                  "Transparent all-inclusive Canadian dollar (CAD) quotes with HST/GST/QST clarity",
+                  "Dedicated Canadian head office support from Canada Tours Coach LTD in Pickering, ON",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-5 h-5 text-maple-600 shrink-0 mt-0.5" />
@@ -120,12 +128,30 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
+
+              <div className="rounded-2xl border border-slate-200 bg-sand-50 p-5 space-y-2 text-sm">
+                <div className="font-display font-bold text-navy-900 flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-maple-600" />
+                  Head Office: {SITE_CONFIG.headquarters.companyName}
+                </div>
+                <p className="text-slate-600">
+                  {SITE_CONFIG.headquarters.streetAddress}, {SITE_CONFIG.headquarters.addressLocality},{" "}
+                  {SITE_CONFIG.headquarters.addressRegion} {SITE_CONFIG.headquarters.postalCode}
+                </p>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="inline-flex items-center gap-1.5 font-semibold text-maple-600 hover:text-maple-700"
+                >
+                  <Phone className="w-4 h-4" />
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-6">
               <div className="rounded-3xl overflow-hidden shadow-xl border border-slate-200">
                 <img
-                  src="/images/fleet-accessible.jpg"
+                  src={MEDIA.fleetAccessible}
                   alt="Uniformed Canadian charter motorcoach driver assisting passenger with wheelchair lift"
                   className="w-full h-80 sm:h-96 object-cover"
                 />
@@ -163,7 +189,7 @@ export default function AboutPage() {
               href="/quote"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold shadow-md transition-colors"
             >
-              Start Your Free CAD Quote
+              Start Your Free Custom Quote
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

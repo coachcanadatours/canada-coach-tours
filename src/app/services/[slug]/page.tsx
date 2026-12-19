@@ -68,7 +68,6 @@ export default async function ServiceDetailPage({
       name: `${service.name} — Coach Canada Tours`,
       description: service.metaDescription,
       urlPath: `/services/${service.slug}`,
-      priceRange: service.startingRateCad,
     }),
     buildFaqSchema(service.faqs),
   ];
@@ -93,7 +92,7 @@ export default async function ServiceDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <span className="inline-block px-3 py-1 rounded-full bg-maple-600/20 border border-maple-500/40 text-maple-300 text-xs font-bold uppercase tracking-wider">
-                {service.startingRateCad}
+                {service.badgeText}
               </span>
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
                 {service.heroHeadline}
@@ -185,7 +184,7 @@ export default async function ServiceDetailPage({
                 <div className="p-5">
                   <div className="text-xs font-semibold text-maple-600 flex items-center gap-1.5">
                     <Bus className="w-3.5 h-3.5" />
-                    {vehicle.capacity} • {vehicle.dailyRateCad}
+                    {vehicle.capacity} • {vehicle.quoteBadge}
                   </div>
                   <h3 className="font-display font-bold text-lg text-navy-900 mt-1 group-hover:text-maple-600">
                     {vehicle.name}
@@ -251,7 +250,7 @@ export default async function ServiceDetailPage({
               href={`/quote?service=${encodeURIComponent(service.name)}`}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold shadow-md transition-colors"
             >
-              Request Your {service.shortName} CAD Quote
+              Request Your {service.shortName} Quote
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

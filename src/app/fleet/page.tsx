@@ -37,7 +37,7 @@ export default function FleetIndexPage() {
           </h1>
           <p className="text-slate-300 mt-4 text-base sm:text-lg max-w-2xl">
             Every vehicle is operated by CVOR/CTQ/NSC-licensed Canadian carriers, maintained to
-            winter highway standards, and quoted in transparent Canadian dollars (CAD).
+            winter highway standards, and available with tailored quotes for any itinerary.
           </p>
         </div>
       </section>
@@ -46,11 +46,11 @@ export default function FleetIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <InteractiveFleetGrid />
 
-          {/* Comparison Table */}
+          {/* Comparison Table (No Prices) */}
           <div className="mt-16 bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="p-6 sm:p-8 border-b border-slate-200">
               <h2 className="font-display font-bold text-2xl text-navy-900">
-                Side-by-Side Fleet &amp; 2026 CAD Pricing Comparison
+                Side-by-Side Fleet Specifications Comparison
               </h2>
             </div>
             <div className="overflow-x-auto">
@@ -59,7 +59,7 @@ export default function FleetIndexPage() {
                   <tr className="bg-navy-900 text-white">
                     <th className="py-3.5 px-5 font-semibold">Vehicle Tier</th>
                     <th className="py-3.5 px-5 font-semibold">Capacity</th>
-                    <th className="py-3.5 px-5 font-semibold">Typical Daily Rate (CAD)</th>
+                    <th className="py-3.5 px-5 font-semibold">Luggage Capacity</th>
                     <th className="py-3.5 px-5 font-semibold">Washroom</th>
                     <th className="py-3.5 px-5 font-semibold">AODA Lift Option</th>
                     <th className="py-3.5 px-5 font-semibold">Action</th>
@@ -74,7 +74,7 @@ export default function FleetIndexPage() {
                         </Link>
                       </td>
                       <td className="py-4 px-5 text-slate-600">{v.capacity}</td>
-                      <td className="py-4 px-5 font-semibold text-maple-600">{v.dailyRateCad}</td>
+                      <td className="py-4 px-5 text-slate-600">{v.luggageCapacity}</td>
                       <td className="py-4 px-5">
                         {v.washroom ? (
                           <Check className="w-5 h-5 text-emerald-600" />
@@ -92,9 +92,9 @@ export default function FleetIndexPage() {
                       <td className="py-4 px-5">
                         <Link
                           href={`/quote?fleet=${v.slug}`}
-                          className="inline-flex items-center gap-1 font-semibold text-navy-900 hover:text-maple-600"
+                          className="inline-flex items-center gap-1 font-semibold text-maple-600 hover:text-maple-700"
                         >
-                          Quote <ArrowRight className="w-3.5 h-3.5" />
+                          Request Quote <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </td>
                     </tr>

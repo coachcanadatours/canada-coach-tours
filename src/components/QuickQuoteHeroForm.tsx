@@ -35,15 +35,15 @@ export function QuickQuoteHeroForm({
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="font-display font-bold text-lg sm:text-xl text-navy-900">
-            Get Your Free CAD Charter Quote
+            Get Your Free Charter Quote
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Fast itemized Canadian pricing • Zero obligation
+            Fast custom Canadian quotes • Zero obligation
           </p>
         </div>
         <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
           <ShieldCheck className="w-3.5 h-3.5" />
-          CAD Pricing
+          24/7 Dispatch
         </span>
       </div>
 
@@ -138,12 +138,12 @@ export function QuickQuoteHeroForm({
         type="submit"
         className="mt-4 w-full py-3.5 px-5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
       >
-        Continue to Instant Estimate
+        Continue to Custom Quote
         <ArrowRight className="w-4 h-4" />
       </button>
 
       <p className="text-[11px] text-slate-500 text-center mt-2.5">
-        Serving Toronto, Ottawa, Montreal, Quebec City, Vancouver, Whistler, Calgary &amp; Banff.
+        Serving Toronto, Pickering, Ottawa, Montreal, Quebec City, Vancouver, Whistler, Calgary &amp; Banff.
       </p>
     </form>
   );

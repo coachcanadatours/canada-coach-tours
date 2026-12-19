@@ -20,7 +20,7 @@ export function StickyMobileQuoteBar() {
           className="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-maple-600 text-white text-sm font-semibold active:scale-[0.99] transition-transform"
         >
           <FileText className="w-4 h-4" />
-          Free CAD Quote
+          Free Quote
         </Link>
       </div>
     </div>

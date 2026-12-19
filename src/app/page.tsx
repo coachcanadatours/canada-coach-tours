@@ -16,6 +16,7 @@ import { SERVICES } from "@/data/services";
 import { LOCATIONS, PROVINCE_ORDER } from "@/data/locations";
 import { POPULAR_ROUTES } from "@/data/routes";
 import { BLOG_POSTS } from "@/data/blog";
+import { MEDIA } from "@/lib/media";
 import { QuickQuoteHeroForm } from "@/components/QuickQuoteHeroForm";
 import { InteractiveFleetGrid } from "@/components/InteractiveFleetGrid";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -25,13 +26,14 @@ import { buildFaqSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo
 export const metadata = buildPageMetadata({
   title: "Coach Bus Hire Canada | Private Charter Bus Rental With Driver — Coach Canada Tours",
   description:
-    "Book a private charter bus rental with driver anywhere in Canada. 56-passenger luxury motorcoaches, minibuses & Sprinters across Toronto, Ottawa, Montreal, Vancouver & Calgary. Transparent CAD pricing.",
+    "Book a private charter bus rental with driver anywhere in Canada. 56-passenger luxury motorcoaches, minibuses & Sprinters across Toronto, Ottawa, Montreal, Vancouver & Calgary. A subsidiary of Canada Tours Coach LTD.",
   path: "/",
   keywords: [
     "coach bus hire Canada",
     "charter bus rental with driver Canada",
     "private bus charter Canada",
     "Coach Canada Tours",
+    "Canada Tours Coach LTD",
     "charter bus Toronto Montreal Vancouver Calgary",
   ],
 });
@@ -55,7 +57,7 @@ export default function HomePage() {
       <section className="relative bg-navy-950 overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-motorcoach.jpg"
+            src={MEDIA.heroMotorcoach}
             alt="Luxury 56-passenger Coach Canada Tours motorcoach cruising through Banff National Park in the Canadian Rockies"
             className="w-full h-full object-cover object-center opacity-45"
           />
@@ -67,7 +69,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 text-white space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs text-xs sm:text-sm font-medium text-slate-100">
                 <span className="w-2 h-2 rounded-full bg-maple-500 animate-pulse" />
-                Canada&apos;s Premier Private Charter Bus &amp; Motorcoach Network
+                A Subsidiary of {SITE_CONFIG.parentCompany} • Coast-to-Coast Charter Network
               </div>
 
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] tracking-tight text-white">
@@ -78,8 +80,8 @@ export default function HomePage() {
               <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
                 From executive conferences at the Metro Toronto Convention Centre and Palais des
                 congrès de Montréal to Banff ski retreats, Niagara winery weddings, and OHL hockey
-                road trips—travel together in CVOR &amp; NSC licensed luxury motorcoaches with
-                transparent CAD quotes.
+                road trips—travel together in CVOR &amp; NSC licensed luxury motorcoaches backed by{" "}
+                {SITE_CONFIG.parentCompany}.
               </p>
 
               <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-slate-200 pt-1">
@@ -93,7 +95,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  All-In CAD Pricing — Zero Hidden Fees
+                  Tailored Custom Quotes — Zero Obligation
                 </span>
               </div>
 
@@ -154,7 +156,7 @@ export default function HomePage() {
             </h2>
             <p className="text-slate-600 mt-3 text-base">
               Every coach is winterized for Canadian highways, thoroughly sanitized, and backed by
-              $10M CAD commercial liability coverage.
+              comprehensive commercial liability insurance.
             </p>
           </div>
 
@@ -196,7 +198,7 @@ export default function HomePage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-navy-950/85 text-white text-[11px] font-semibold">
-                    {service.startingRateCad}
+                    {service.badgeText}
                   </span>
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
@@ -264,7 +266,7 @@ export default function HomePage() {
                               {hub.navLabel} Charter Bus
                             </div>
                             <div className="text-xs text-slate-400">
-                              {hub.airportCodes[0]} • {hub.startingRateCad}
+                              {hub.airportCodes[0]} • {hub.hubBadge}
                             </div>
                           </div>
                           <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-maple-500 shrink-0" />
@@ -329,7 +331,7 @@ export default function HomePage() {
                     {route.title}
                   </h3>
                   <p className="text-xs font-semibold text-maple-600 mt-2">
-                    {route.priceRangeCad}
+                    {route.corridorTag}
                   </p>
                   <p className="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">
                     {route.heroSubheadline}
@@ -396,7 +398,7 @@ export default function HomePage() {
                 Canadian Group Travel Hub
               </span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-navy-900 mt-2">
-                2026 Pricing Guides, Winter Safety &amp; Route Itineraries
+                2026 Charter Planning Guides, Winter Safety &amp; Route Itineraries
               </h2>
             </div>
             <Link
@@ -466,14 +468,14 @@ export default function HomePage() {
             <div className="space-y-2 text-center md:text-left">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-maple-500">
                 <ShieldCheck className="w-4 h-4" />
-                Licensed Canadian Carriers • 24/7 Dispatch
+                A Subsidiary of {SITE_CONFIG.parentCompany} • 24/7 Dispatch
               </div>
               <h3 className="font-display font-bold text-2xl sm:text-3xl">
                 Ready to Lock In Your Canadian Charter Bus?
               </h3>
               <p className="text-slate-300 text-sm sm:text-base max-w-xl">
-                Receive an itemized CAD quote within 30 minutes—or call our bilingual dispatch team
-                right now.
+                Receive a personalized quote promptly—or call our bilingual dispatch team at{" "}
+                {SITE_CONFIG.phoneDisplay}.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -481,7 +483,7 @@ export default function HomePage() {
                 href="/quote"
                 className="px-6 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold text-center shadow-md transition-colors"
               >
-                Get a Free CAD Quote
+                Get a Free Quote
               </Link>
               <a
                 href={SITE_CONFIG.phoneHref}

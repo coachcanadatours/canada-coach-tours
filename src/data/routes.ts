@@ -1,3 +1,5 @@
+import { MEDIA } from "@/lib/media";
+
 export interface PopularRoute {
   slug: string;
   title: string;
@@ -5,7 +7,7 @@ export interface PopularRoute {
   destination: string;
   distanceKm: number;
   estimatedDuration: string;
-  priceRangeCad: string;
+  corridorTag: string;
   metaTitle: string;
   metaDescription: string;
   targetKeywords: string[];
@@ -14,7 +16,12 @@ export interface PopularRoute {
   recommendedStops: string[];
   bestFor: string[];
   overviewParagraphs: string[];
-  fleetPricingTable: { vehicle: string; capacity: string; oneWayCad: string; roundTripDayCad: string }[];
+  fleetOptionsTable: {
+    vehicle: string;
+    capacity: string;
+    luggageAndFeatures: string;
+    bestForTrip: string;
+  }[];
   faqs: { question: string; answer: string }[];
   originLocationSlug: string;
   destinationLocationSlug: string;
@@ -28,19 +35,19 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     destination: "Niagara Falls & Niagara-on-the-Lake, ON",
     distanceKm: 130,
     estimatedDuration: "1 hr 45 min – 2 hrs 15 min",
-    priceRangeCad: "$1,150 – $1,950 CAD (Round-Trip Day Charter)",
-    metaTitle: "Toronto to Niagara Falls Charter Bus Rental (CAD Rates) | Coach Canada Tours",
+    corridorTag: "Popular Day & Winery Charter",
+    metaTitle: "Toronto to Niagara Falls Charter Bus Rental | Coach Canada Tours",
     metaDescription:
-      "Book a private Toronto to Niagara Falls charter bus or Niagara-on-the-Lake winery minibus. Door-to-door GTA pickups, Table Rock drop-off, transparent CAD pricing.",
+      "Book a private Toronto to Niagara Falls charter bus or Niagara-on-the-Lake winery minibus. Door-to-door GTA pickups, Table Rock drop-off & custom itineraries.",
     targetKeywords: [
       "Toronto to Niagara Falls charter bus",
       "private bus Toronto to Niagara Falls",
       "Toronto to Niagara-on-the-Lake winery bus",
       "Niagara Falls group tour coach from Toronto",
     ],
-    image: "/images/dest-niagara.jpg",
+    image: MEDIA.destNiagara,
     heroSubheadline:
-      "Skip crowded public buses and QEW parking stress. Enjoy private door-to-door pickup anywhere in Toronto or Pearson (YYZ) straight to Horseshoe Falls and Niagara wine country.",
+      "Skip crowded public buses and QEW parking stress. Enjoy private door-to-door pickup anywhere in Toronto, Pickering, or Pearson (YYZ) straight to Horseshoe Falls and Niagara wine country.",
     recommendedStops: [
       "Table Rock Welcome Centre & Horseshoe Falls Overlook",
       "Niagara City Cruises Boat Tour",
@@ -58,31 +65,31 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "Travelling along the Queen Elizabeth Way (QEW) from downtown Toronto to Niagara Falls takes under two hours in a modern private motorcoach—and lets your entire group customize its day between Horseshoe Falls, Niagara City Cruises, and afternoon wine tastings in Niagara-on-the-Lake.",
       "Unlike rigid shared tour buses that rush you back on a fixed schedule, a private charter bus waits on standby throughout the day, stores your shopping and winery cases securely under the coach, and drops you right back at your Toronto hotel or restaurant for dinner.",
     ],
-    fleetPricingTable: [
+    fleetOptionsTable: [
       {
         vehicle: "14-Passenger Executive Sprinter",
         capacity: "Up to 14",
-        oneWayCad: "$650 – $850 CAD",
-        roundTripDayCad: "$1,050 – $1,350 CAD",
+        luggageAndFeatures: "Leather captain's seats, Wi-Fi, rear cargo space",
+        bestForTrip: "Boutique winery tastings & VIP family tours",
       },
       {
         vehicle: "24–33 Passenger Mini-Coach",
         capacity: "24 – 33",
-        oneWayCad: "$850 – $1,100 CAD",
-        roundTripDayCad: "$1,250 – $1,650 CAD",
+        luggageAndFeatures: "Panoramic windows, agile winery driveway access",
+        bestForTrip: "Wedding groups & Niagara-on-the-Lake estate tours",
       },
       {
         vehicle: "56-Passenger Luxury Motorcoach",
         capacity: "Up to 56",
-        oneWayCad: "$1,150 – $1,450 CAD",
-        roundTripDayCad: "$1,550 – $2,050 CAD",
+        luggageAndFeatures: "Onboard washroom, Wi-Fi, 110V outlets, huge bays",
+        bestForTrip: "Corporate delegations, conferences & school trips",
       },
     ],
     faqs: [
       {
-        question: "How much does a private bus from Toronto to Niagara Falls cost?",
+        question: "How do I request a quote for a private bus from Toronto to Niagara Falls?",
         answer:
-          "A full-day round-trip private charter from Toronto to Niagara Falls typically ranges from $1,050 CAD for a 14-passenger Sprinter to $1,550–$2,050 CAD for a 56-passenger luxury motorcoach, including driver standby time.",
+          "Submit your pickup address, travel date, and passenger count online or call (416) 444-3000. We provide customized quotes tailored to one-way transfers or full-day standby itineraries.",
       },
       {
         question: "Can we combine Niagara Falls and Niagara-on-the-Lake wineries in one day?",
@@ -100,7 +107,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     destination: "Montreal, QC",
     distanceKm: 542,
     estimatedDuration: "5 hrs 45 min – 6 hrs 30 min",
-    priceRangeCad: "$1,950 – $2,950 CAD (One-Way / Per Day)",
+    corridorTag: "Highway 401 / 20 Express Corridor",
     metaTitle: "Toronto to Montreal Charter Bus & Coach Rental | Coach Canada Tours",
     metaDescription:
       "Private Toronto to Montreal charter coach rentals along Highway 401/20. Ideal for hockey teams, school trips, conferences & tour groups. Bilingual drivers & Wi-Fi.",
@@ -110,7 +117,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "private bus from Toronto to Montreal",
       "group travel Toronto Montreal bus",
     ],
-    image: "/images/dest-quebec.jpg",
+    image: MEDIA.destQuebec,
     heroSubheadline:
       "Canada's busiest intercity corridor made effortless—travel nonstop along Highway 401 and Autoroute 20 with onboard Wi-Fi, power outlets, washrooms, and bilingual drivers.",
     recommendedStops: [
@@ -126,27 +133,27 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "Multi-City Eastern Canada Sightseeing Tours",
     ],
     overviewParagraphs: [
-      "For groups of 20 to 56 travellers, chartering a private motorcoach from Toronto to Montreal consistently beats the per-person cost and airport hassle of flying YYZ–YUL or juggling VIA Rail group transfers. Every seat includes reclining comfort, power outlets, Wi-Fi, and a clean onboard washroom.",
+      "For groups of 20 to 56 travellers, chartering a private motorcoach from Toronto to Montreal removes the airport hassle of YYZ–YUL or juggling VIA Rail group transfers. Every seat includes reclining comfort, power outlets, Wi-Fi, and a clean onboard washroom.",
       "Our drivers know every Highway 401 and Autoroute 20 service plaza, optional Thousand Islands sightseeing detour, and downtown Montreal hotel staging zone—and bilingual English/French operators are available on request.",
     ],
-    fleetPricingTable: [
+    fleetOptionsTable: [
       {
         vehicle: "14-Passenger Executive Sprinter",
         capacity: "Up to 14",
-        oneWayCad: "$1,450 – $1,850 CAD",
-        roundTripDayCad: "$2,400 – $3,100 CAD (Multi-Day)",
+        luggageAndFeatures: "Executive captain's seats, Wi-Fi, 110V/USB-C",
+        bestForTrip: "Small executive teams & private transfers",
       },
       {
         vehicle: "24–33 Passenger Mini-Coach",
         capacity: "24 – 33",
-        oneWayCad: "$1,750 – $2,250 CAD",
-        roundTripDayCad: "$2,900 – $3,800 CAD (Multi-Day)",
+        luggageAndFeatures: "Reclining seats, rear luggage bay, PA audio",
+        bestForTrip: "Mid-size delegations & university clubs",
       },
       {
         vehicle: "56-Passenger Luxury Motorcoach",
         capacity: "Up to 56",
-        oneWayCad: "$2,100 – $2,850 CAD",
-        roundTripDayCad: "$3,600 – $4,900 CAD (Multi-Day)",
+        luggageAndFeatures: "Onboard washroom, Wi-Fi, underfloor gear bays",
+        bestForTrip: "Hockey teams, school boards & multi-day tours",
       },
     ],
     faqs: [
@@ -171,7 +178,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     destination: "Whistler Village, BC",
     distanceKm: 125,
     estimatedDuration: "2 hrs – 2 hrs 30 min",
-    priceRangeCad: "$950 – $1,850 CAD (One-Way Transfer)",
+    corridorTag: "Sea-to-Sky Mountain Corridor",
     metaTitle: "Vancouver to Whistler Private Group Shuttle & Charter Bus | Coach Canada Tours",
     metaDescription:
       "Private Vancouver & YVR Airport to Whistler charter buses, mini-coaches & AWD Sprinters. Winter-certified Sea-to-Sky Highway fleet with ski & bike storage.",
@@ -181,7 +188,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "Vancouver to Whistler charter bus",
       "Sea to Sky group transport",
     ],
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     heroSubheadline:
       "Cruise the breathtaking Sea-to-Sky Highway (Highway 99) in a winter-certified private coach or AWD Sprinter—direct from YVR Airport or downtown Vancouver to your Whistler chalet.",
     recommendedStops: [
@@ -200,24 +207,24 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "Widely ranked among the most scenic coastal mountain highways on Earth, BC's Sea-to-Sky Highway (Highway 99) rewards travellers who can relax and look out panoramic windows instead of gripping a steering wheel through winter snow squalls.",
       "Our Vancouver-to-Whistler private shuttles run year-round directly from Vancouver International Airport (YVR), Canada Place Cruise Terminal, and downtown hotels—with generous underfloor bays for skis, snowboards, golf clubs, and luggage.",
     ],
-    fleetPricingTable: [
+    fleetOptionsTable: [
       {
         vehicle: "14-Passenger Executive Sprinter (AWD)",
         capacity: "Up to 14",
-        oneWayCad: "$895 – $1,150 CAD",
-        roundTripDayCad: "$1,450 – $1,850 CAD",
+        luggageAndFeatures: "AWD winter capability, ski cargo options, Wi-Fi",
+        bestForTrip: "Boutique ski families & executive chalets",
       },
       {
         vehicle: "24–33 Passenger Mini-Coach",
         capacity: "24 – 33",
-        oneWayCad: "$1,150 – $1,450 CAD",
-        roundTripDayCad: "$1,650 – $2,150 CAD",
+        luggageAndFeatures: "Winter tires, panoramic mountain glass, rear bay",
+        bestForTrip: "Wedding guest shuttles & mid-size ski retreats",
       },
       {
         vehicle: "56-Passenger Luxury Motorcoach",
         capacity: "Up to 56",
-        oneWayCad: "$1,450 – $1,850 CAD",
-        roundTripDayCad: "$2,100 – $2,650 CAD",
+        luggageAndFeatures: "Massive ski/bike underfloor bays, washroom, Wi-Fi",
+        bestForTrip: "Large corporate ski summits & cruise excursions",
       },
     ],
     faqs: [
@@ -242,7 +249,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     destination: "Banff & Lake Louise, AB",
     distanceKm: 135,
     estimatedDuration: "1 hr 35 min – 2 hrs",
-    priceRangeCad: "$950 – $1,850 CAD (One-Way Transfer)",
+    corridorTag: "Canadian Rockies Gateway",
     metaTitle: "Calgary to Banff Private Charter Bus Hire (YYC & Lake Louise) | Coach Canada Tours",
     metaDescription:
       "Private charter bus hire from Calgary & YYC Airport to Banff, Canmore & Lake Louise. Parks Canada licensed coaches for corporate retreats, ski groups & weddings.",
@@ -252,7 +259,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "Calgary to Lake Louise group shuttle",
       "private coach Calgary Banff",
     ],
-    image: "/images/hero-motorcoach.jpg",
+    image: MEDIA.heroMotorcoach,
     heroSubheadline:
       "Seamless private transfers and full-day sightseeing charters from Calgary International Airport (YYC) and downtown hotels into the heart of Banff National Park and Lake Louise.",
     recommendedStops: [
@@ -272,24 +279,24 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "Step off your flight at Calgary International Airport (YYC) and into a warm, panoramic touring coach headed west along the Trans-Canada Highway into the Canadian Rockies. In just 90 minutes, the prairie skyline gives way to the towering limestone walls of the Three Sisters and Mount Rundle.",
       "Coach Canada Tours coordinates both nonstop airport-to-resort transfers and full-day guided Calgary–Banff–Lake Louise sightseeing charters with Parks Canada-compliant operators.",
     ],
-    fleetPricingTable: [
+    fleetOptionsTable: [
       {
         vehicle: "14-Passenger Executive Sprinter",
         capacity: "Up to 14",
-        oneWayCad: "$850 – $1,100 CAD",
-        roundTripDayCad: "$1,350 – $1,750 CAD",
+        luggageAndFeatures: "Plush captain's seating, winter tires, gear space",
+        bestForTrip: "VIP airport pickups & small mountain weddings",
       },
       {
         vehicle: "24–33 Passenger Mini-Coach",
         capacity: "24 – 33",
-        oneWayCad: "$1,100 – $1,400 CAD",
-        roundTripDayCad: "$1,600 – $2,100 CAD",
+        luggageAndFeatures: "Panoramic touring glass, agile mountain handling",
+        bestForTrip: "Canmore/Banff weddings & corporate offsites",
       },
       {
         vehicle: "56-Passenger Luxury Motorcoach",
         capacity: "Up to 56",
-        oneWayCad: "$1,400 – $1,850 CAD",
-        roundTripDayCad: "$1,950 – $2,550 CAD",
+        luggageAndFeatures: "Parks Canada permitted, washroom, ski/luggage bays",
+        bestForTrip: "Multi-day Rockies tours & large ski groups",
       },
     ],
     faqs: [
@@ -314,16 +321,16 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     destination: "Quebec City, QC",
     distanceKm: 255,
     estimatedDuration: "2 hrs 45 min – 3 hrs 15 min",
-    priceRangeCad: "$1,350 – $2,250 CAD (Round-Trip Day Charter)",
+    corridorTag: "St. Lawrence Heritage Corridor",
     metaTitle: "Montreal to Quebec City Charter Bus & Bilingual Coach | Coach Canada Tours",
     metaDescription:
-      "Bilingual private charter bus from Montreal (or YUL) to Old Quebec City, Montmorency Falls & Port of Québec cruise terminal. Upfront CAD rates.",
+      "Bilingual private charter bus from Montreal (or YUL) to Old Quebec City, Montmorency Falls & Port of Québec cruise terminal. Request a custom quote.",
     targetKeywords: [
       "Montreal to Quebec City charter bus",
       "private bus Montreal to Old Quebec",
       "bilingual coach Montreal Quebec City",
     ],
-    image: "/images/dest-quebec.jpg",
+    image: MEDIA.destQuebec,
     heroSubheadline:
       "Journey along the historic St. Lawrence River valley with fluently bilingual drivers—perfect for Old Quebec sightseeing, school trips, and cruise terminal transfers.",
     recommendedStops: [
@@ -340,24 +347,24 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     overviewParagraphs: [
       "Just under three hours northeast of Montreal along Autoroute 40 (Chemin du Roy) or Autoroute 20, Old Quebec City is one of Canada's favourite group day trips and multi-day extensions. Our bilingual Quebec drivers handle municipal bus permits so your group steps right into the heart of UNESCO-listed Vieux-Québec.",
     ],
-    fleetPricingTable: [
+    fleetOptionsTable: [
       {
         vehicle: "14-Passenger Executive Sprinter",
         capacity: "Up to 14",
-        oneWayCad: "$950 – $1,200 CAD",
-        roundTripDayCad: "$1,350 – $1,650 CAD",
+        luggageAndFeatures: "Bilingual chauffeur, leather seating, Wi-Fi",
+        bestForTrip: "Executive transfers & private sightseeing",
       },
       {
         vehicle: "24–33 Passenger Mini-Coach",
         capacity: "24 – 33",
-        oneWayCad: "$1,200 – $1,500 CAD",
-        roundTripDayCad: "$1,650 – $2,050 CAD",
+        luggageAndFeatures: "Panoramic glass, rear luggage bay, bilingual option",
+        bestForTrip: "Boutique tours & Île d'Orléans excursions",
       },
       {
         vehicle: "56-Passenger Luxury Motorcoach",
         capacity: "Up to 56",
-        oneWayCad: "$1,500 – $1,900 CAD",
-        roundTripDayCad: "$1,950 – $2,450 CAD",
+        luggageAndFeatures: "Onboard washroom, PA tour mic, full luggage bays",
+        bestForTrip: "Cruise transfers, school immersion & group tours",
       },
     ],
     faqs: [
@@ -377,7 +384,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     destination: "Montreal, QC",
     distanceKm: 200,
     estimatedDuration: "2 hrs 10 min – 2 hrs 30 min",
-    priceRangeCad: "$1,150 – $1,950 CAD (Round-Trip Day Charter)",
+    corridorTag: "Bilingual Capital-to-Montreal Corridor",
     metaTitle: "Ottawa to Montreal Charter Bus & Bilingual Coach Hire | Coach Canada Tours",
     metaDescription:
       "Fast, reliable Ottawa to Montreal private charter buses with bilingual drivers. Ideal for federal delegations, hockey teams, YUL airport transfers & school trips.",
@@ -386,7 +393,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
       "private coach Ottawa Montreal",
       "Ottawa to YUL airport group shuttle",
     ],
-    image: "/images/fleet-executive-interior.jpg",
+    image: MEDIA.fleetExecutiveInterior,
     heroSubheadline:
       "Direct Highway 417 / Autoroute 40 executive coach charters linking Canada's capital with downtown Montreal, Palais des congrès, and Montréal-Trudeau Airport (YUL).",
     recommendedStops: [
@@ -403,24 +410,24 @@ export const POPULAR_ROUTES: PopularRoute[] = [
     overviewParagraphs: [
       "Connecting Ottawa and Montreal in just over two hours, this corridor is heavily travelled by federal departments, university sports squads, and Ottawa tour groups flying internationally via Montréal-Trudeau (YUL). Travel productively with Wi-Fi, 110V outlets, and bilingual drivers.",
     ],
-    fleetPricingTable: [
+    fleetOptionsTable: [
       {
         vehicle: "14-Passenger Executive Sprinter",
         capacity: "Up to 14",
-        oneWayCad: "$750 – $950 CAD",
-        roundTripDayCad: "$1,150 – $1,450 CAD",
+        luggageAndFeatures: "VIP seating, Wi-Fi, direct YUL airport access",
+        bestForTrip: "Diplomatic & corporate express transfers",
       },
       {
         vehicle: "24–33 Passenger Mini-Coach",
         capacity: "24 – 33",
-        oneWayCad: "$950 – $1,250 CAD",
-        roundTripDayCad: "$1,400 – $1,750 CAD",
+        luggageAndFeatures: "Comfortable reclining seats, rear luggage bay",
+        bestForTrip: "Mid-size delegations & airport shuttles",
       },
       {
         vehicle: "56-Passenger Luxury Motorcoach",
         capacity: "Up to 56",
-        oneWayCad: "$1,250 – $1,650 CAD",
-        roundTripDayCad: "$1,750 – $2,200 CAD",
+        luggageAndFeatures: "Washroom, Wi-Fi, underfloor gear & luggage bays",
+        bestForTrip: "Hockey tournaments, schools & conferences",
       },
     ],
     faqs: [

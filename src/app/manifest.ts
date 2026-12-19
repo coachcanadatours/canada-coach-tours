@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Coach Canada Tours — Private Charter Bus Rental Canada",
     short_name: "Coach Canada",
     description:
-      "Private charter bus, luxury motorcoach, minibus & executive Sprinter rentals across Canada with transparent CAD pricing.",
+      "Private charter bus, luxury motorcoach, minibus & executive Sprinter rentals across Canada. A subsidiary of Canada Tours Coach LTD.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b1f33",

@@ -102,7 +102,7 @@ export default async function LocationCityPage({
               <div className="flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-maple-600/20 border border-maple-500/40 text-maple-300 text-xs font-bold uppercase">
                   <MapPin className="w-3.5 h-3.5" />
-                  {hub.province} Hub • {hub.startingRateCad}
+                  {hub.province} • {hub.hubBadge}
                 </span>
                 {hub.bilingualAvailable && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-semibold">
@@ -176,7 +176,10 @@ export default async function LocationCityPage({
                 </h3>
                 <ul className="space-y-2.5">
                   {hub.popularTripsFromCity.map((trip) => (
-                    <li key={trip} className="flex items-start gap-2.5 text-slate-700 text-sm sm:text-base">
+                    <li
+                      key={trip}
+                      className="flex items-start gap-2.5 text-slate-700 text-sm sm:text-base"
+                    >
                       <Route className="w-4 h-4 text-maple-600 shrink-0 mt-1" />
                       <span>{trip}</span>
                     </li>
@@ -246,7 +249,7 @@ export default async function LocationCityPage({
                     <h3 className="font-display font-bold text-lg text-navy-900 mt-1 group-hover:text-maple-600">
                       {route.title}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-2">{route.priceRangeCad}</p>
+                    <p className="text-xs text-slate-500 mt-2">{route.corridorTag}</p>
                   </Link>
                 ))}
               </div>

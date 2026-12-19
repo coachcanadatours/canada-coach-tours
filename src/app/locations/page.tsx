@@ -70,7 +70,7 @@ export default function LocationsIndexPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-navy-950/85 text-white text-xs font-semibold">
-                          {hub.startingRateCad}
+                          {hub.hubBadge}
                         </span>
                       </div>
                       <div className="p-6 flex-1 flex flex-col">

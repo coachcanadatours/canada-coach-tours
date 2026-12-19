@@ -18,6 +18,7 @@ import { SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { FLEET_VEHICLES } from "@/data/fleet";
 import { LOCATIONS, PROVINCE_ORDER } from "@/data/locations";
+import { MEDIA } from "@/lib/media";
 
 type ActiveMenu = "services" | "fleet" | "locations" | null;
 
@@ -51,7 +52,10 @@ export function Navbar() {
   const skiService = SERVICES.find((s) => s.slug === "ski-winter-resort-transfers");
 
   return (
-    <header ref={navRef} className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <header
+      ref={navRef}
+      className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+    >
       {/* Top Canadian Trust Utility Bar */}
       <div className="bg-navy-950 text-slate-200 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
@@ -59,11 +63,13 @@ export function Navbar() {
             <span className="inline-flex items-center gap-1.5 font-medium text-white whitespace-nowrap">
               <ShieldCheck className="w-3.5 h-3.5 text-maple-500 shrink-0" />
               <span className="sm:hidden">CVOR &amp; NSC Licensed</span>
-              <span className="hidden sm:inline">CVOR &amp; NSC Licensed Canadian Carriers</span>
+              <span className="hidden sm:inline">
+                A Subsidiary of {SITE_CONFIG.parentCompany} • CVOR &amp; NSC Licensed
+              </span>
             </span>
-            <span className="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
               <Globe className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              Bilingual Service (EN / FR) • All Quotes in CAD
+              Bilingual Service (EN / FR)
             </span>
           </div>
           <div className="flex items-center gap-4 shrink-0">
@@ -81,37 +87,21 @@ export function Navbar() {
 
       {/* Main Nav Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-18 flex items-center justify-between gap-4">
-          {/* Logo */}
+        <div className="h-20 flex items-center justify-between gap-4">
+          {/* Uploaded Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 group shrink-0"
+            className="flex items-center shrink-0 py-1"
             onClick={() => {
               setActiveMenu(null);
               setMobileOpen(false);
             }}
           >
-            <div className="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center relative overflow-hidden shadow-sm group-hover:bg-navy-800 transition-colors">
-              <svg
-                viewBox="0 0 32 32"
-                className="w-6 h-6 text-white"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16 4L18.4 10.6L22.8 8.8L21.3 13.8L26.5 14.5L22.5 17.8L23.7 20.6L17.4 19.8L17.4 27H14.6L14.6 19.8L8.3 20.6L9.5 17.8L5.5 14.5L10.7 13.8L9.2 8.8L13.6 10.6L16 4Z"
-                  fill="#C8102E"
-                />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-lg leading-tight tracking-tight text-navy-900">
-                Coach Canada <span className="text-maple-600">Tours</span>
-              </span>
-              <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                Coast-to-Coast Charter Bus
-              </span>
-            </div>
+            <img
+              src={MEDIA.logo}
+              alt="Coach Canada Tours — Coast-to-Coast Charter Bus"
+              className="h-11 sm:h-13 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -168,7 +158,7 @@ export function Navbar() {
                             {service.name}
                           </div>
                           <div className="text-xs text-slate-500 mt-0.5 line-clamp-1">
-                            {service.startingRateCad}
+                            {service.badgeText}
                           </div>
                         </Link>
                       ))}
@@ -244,7 +234,7 @@ export function Navbar() {
                             <div className="text-sm font-semibold text-navy-900 group-hover:text-maple-600 transition-colors">
                               {vehicle.name}
                             </div>
-                            <div className="text-xs text-slate-500">{vehicle.dailyRateCad}</div>
+                            <div className="text-xs text-slate-500">{vehicle.quoteBadge}</div>
                           </div>
                           <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
                             {vehicle.capacity}
@@ -510,7 +500,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="w-full py-3 rounded-xl bg-maple-600 text-white text-center font-semibold shadow-sm"
               >
-                Get a Free Quote (CAD)
+                Get a Free Quote
               </Link>
               <a
                 href={SITE_CONFIG.phoneHref}

@@ -60,7 +60,6 @@ export default async function RouteDetailPage({
       description: route.metaDescription,
       urlPath: `/routes/${route.slug}`,
       areaServed: `${route.origin} to ${route.destination}`,
-      priceRange: route.priceRangeCad,
     }),
     buildFaqSchema(route.faqs),
   ];
@@ -93,7 +92,7 @@ export default async function RouteDetailPage({
                   {route.estimatedDuration}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-maple-600/20 border border-maple-500/40 text-maple-300 text-xs font-bold">
-                  {route.priceRangeCad}
+                  {route.corridorTag}
                 </span>
               </div>
 
@@ -117,23 +116,22 @@ export default async function RouteDetailPage({
 
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          {/* CAD Pricing Table */}
+          {/* Vehicle Options Table (No Prices) */}
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="p-6 sm:p-8 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-display font-bold text-2xl text-navy-900">
-                  2026 Indicative CAD Charter Rates: {route.origin} → {route.destination}
+                  Available Charter Vehicles: {route.origin} → {route.destination}
                 </h2>
                 <p className="text-sm text-slate-500 mt-1">
-                  Transparent Canadian dollar benchmarks. Final pricing varies by travel date and
-                  standby duration.
+                  Choose the right vehicle size for your group and request a custom itinerary quote.
                 </p>
               </div>
               <Link
                 href={`/quote?pickup=${encodeURIComponent(route.origin)}&destination=${encodeURIComponent(route.destination)}`}
                 className="px-5 py-2.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white text-sm font-semibold shrink-0 text-center"
               >
-                Lock In Exact Rate
+                Request Custom Quote
               </Link>
             </div>
             <div className="overflow-x-auto">
@@ -142,17 +140,17 @@ export default async function RouteDetailPage({
                   <tr className="bg-navy-900 text-white">
                     <th className="py-3.5 px-5 font-semibold">Vehicle Tier</th>
                     <th className="py-3.5 px-5 font-semibold">Passengers</th>
-                    <th className="py-3.5 px-5 font-semibold">One-Way Transfer (CAD)</th>
-                    <th className="py-3.5 px-5 font-semibold">Round-Trip / Day Charter (CAD)</th>
+                    <th className="py-3.5 px-5 font-semibold">Onboard Features &amp; Luggage</th>
+                    <th className="py-3.5 px-5 font-semibold">Best Suited For</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {route.fleetPricingTable.map((row) => (
+                  {route.fleetOptionsTable.map((row) => (
                     <tr key={row.vehicle} className="hover:bg-sand-50/70">
                       <td className="py-4 px-5 font-semibold text-navy-900">{row.vehicle}</td>
                       <td className="py-4 px-5 text-slate-600">{row.capacity}</td>
-                      <td className="py-4 px-5 font-semibold text-navy-900">{row.oneWayCad}</td>
-                      <td className="py-4 px-5 font-bold text-maple-600">{row.roundTripDayCad}</td>
+                      <td className="py-4 px-5 text-slate-700">{row.luggageAndFeatures}</td>
+                      <td className="py-4 px-5 font-medium text-navy-900">{row.bestForTrip}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -172,12 +170,13 @@ export default async function RouteDetailPage({
               ))}
 
               <div className="pt-2">
-                <h3 className="font-display font-bold text-xl text-navy-900 mb-3">
-                  Best For
-                </h3>
+                <h3 className="font-display font-bold text-xl text-navy-900 mb-3">Best For</h3>
                 <ul className="space-y-2">
                   {route.bestFor.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-slate-700 text-sm sm:text-base">
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-slate-700 text-sm sm:text-base"
+                    >
                       <CheckCircle2 className="w-5 h-5 text-maple-600 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>

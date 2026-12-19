@@ -1,15 +1,18 @@
 export const SITE_CONFIG = {
   name: "Coach Canada Tours",
-  legalName: "Coach Canada Tours Inc.",
+  legalName: "Coach Canada Tours",
+  parentCompany: "Canada Tours Coach LTD",
+  subsidiaryNotice: "Coach Canada Tours is a subsidiary of Canada Tours Coach LTD.",
   domain: "https://www.coachcanadatours.ca",
-  phoneDisplay: "1-888-412-6224",
-  phoneHref: "tel:+18884126224",
+  phoneDisplay: "(416) 444-3000",
+  phoneHref: "tel:+14164443000",
   email: "quotes@coachcanadatours.ca",
   headquarters: {
-    streetAddress: "250 Bay Street, Suite 1400",
-    addressLocality: "Toronto",
+    companyName: "Canada Tours Coach LTD",
+    streetAddress: "1315 Pickering Parkway, Suite 300",
+    addressLocality: "Pickering",
     addressRegion: "ON",
-    postalCode: "M5J 2S1",
+    postalCode: "L1V 7G5",
     addressCountry: "CA",
   },
   rating: {
@@ -37,7 +40,7 @@ export const SITE_CONFIG = {
       role: "Director of Operations, GTA Corporate Events",
       city: "Toronto, ON",
       quote:
-        "Coach Canada Tours handled our multi-day executive conference at the Metro Toronto Convention Centre plus an evening winery excursion to Niagara-on-the-Lake. Transparent CAD pricing, spotless Prevost coaches, and zero logistical headaches.",
+        "Coach Canada Tours handled our multi-day executive conference at the Metro Toronto Convention Centre plus an evening winery excursion to Niagara-on-the-Lake. Transparent custom quotes, spotless Prevost coaches, and zero logistical headaches.",
       service: "Corporate Events & Conferences",
       rating: 5,
     },
@@ -62,14 +65,14 @@ export const SITE_CONFIG = {
   ],
   homepageFaqs: [
     {
-      question: "How much does it cost to rent a charter bus in Canada?",
+      question: "How is a charter bus quote calculated in Canada?",
       answer:
-        "In 2026, charter bus rentals in Canada typically range from $1,350 to $2,400 CAD per day for a 56-passenger luxury motorcoach, $950 to $1,650 CAD per day for a 24–33 passenger minibus, and $750 to $1,250 CAD per day for a 14-passenger executive Sprinter van. Hourly rates generally start between $145 and $225 CAD/hour with a 4- to 5-hour minimum, depending on the city, season, kilometres travelled, and driver accommodation needs.",
+        "Every charter quote is tailored to your itinerary based on vehicle size (14-passenger Sprinter, 24–33 passenger minibus, or 46–56 passenger motorcoach), travel dates, season, total kilometres or hours required, pickup hub, and any multi-day driver accommodation needs. Request a free custom quote online or call (416) 444-3000 for an itemized Canadian estimate.",
     },
     {
       question: "Are your motorcoach carriers licensed and insured across Canadian provinces?",
       answer:
-        "Yes. Every charter operates with federally and provincially licensed Canadian carriers holding active National Safety Code (NSC) certificates, Ontario CVOR safety ratings, Quebec CTQ permits, and a minimum $10 million CAD commercial liability insurance policy.",
+        "Yes. Coach Canada Tours (a subsidiary of Canada Tours Coach LTD) operates with federally and provincially licensed Canadian carriers holding active National Safety Code (NSC) certificates, Ontario CVOR safety ratings, Quebec CTQ permits, and full commercial liability insurance.",
     },
     {
       question: "Can we request bilingual English and French charter bus drivers?",
@@ -89,7 +92,7 @@ export const SITE_CONFIG = {
     {
       question: "Do you provide wheelchair-accessible charter buses?",
       answer:
-        "Yes. We operate AODA- and Accessible Canada Act (ACA)-compliant motorcoaches and minibuses equipped with hydraulic wheelchair lifts, securement stations for up to two mobility devices, wider aisles, and priority seating at no discriminatory surcharge.",
+        "Yes. We operate AODA- and Accessible Canada Act (ACA)-compliant motorcoaches and minibuses equipped with hydraulic wheelchair lifts, securement stations for up to two mobility devices, wider aisles, and priority seating with no discriminatory surcharge.",
     },
   ],
 };

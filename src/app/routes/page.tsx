@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Popular Canadian Charter Bus Routes | Toronto–Niagara, Vancouver–Whistler, Calgary–Banff",
   description:
-    "Explore private intercity charter bus routes across Canada with CAD price guides: Toronto to Niagara Falls, Toronto to Montreal, Vancouver to Whistler & Calgary to Banff.",
+    "Explore private intercity charter bus routes across Canada: Toronto to Niagara Falls, Toronto to Montreal, Vancouver to Whistler & Calgary to Banff. Request a free custom quote.",
   path: "/routes",
   keywords: [
     "Toronto to Niagara Falls charter bus",
@@ -36,7 +36,7 @@ export default function RoutesIndexPage() {
           </h1>
           <p className="text-slate-300 mt-4 text-base sm:text-lg max-w-2xl">
             Private door-to-door motorcoach, mini-coach, and executive Sprinter transfers along
-            Canada&apos;s most iconic highway and mountain corridors—all priced in CAD.
+            Canada&apos;s most iconic highway and mountain corridors.
           </p>
         </div>
       </section>
@@ -70,7 +70,7 @@ export default function RoutesIndexPage() {
                 <h2 className="font-display font-bold text-xl text-navy-900 group-hover:text-maple-600 transition-colors">
                   <Link href={`/routes/${route.slug}`}>{route.title}</Link>
                 </h2>
-                <div className="text-xs font-bold text-maple-600 mt-2">{route.priceRangeCad}</div>
+                <div className="text-xs font-bold text-maple-600 mt-2">{route.corridorTag}</div>
                 <p className="text-sm text-slate-600 mt-3 leading-relaxed flex-1">
                   {route.heroSubheadline}
                 </p>
@@ -79,13 +79,13 @@ export default function RoutesIndexPage() {
                     href={`/routes/${route.slug}`}
                     className="text-sm font-bold text-navy-900 hover:text-maple-600 inline-flex items-center gap-1"
                   >
-                    CAD Rates &amp; Stops <ArrowRight className="w-4 h-4" />
+                    Fleet &amp; Stops <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href={`/quote?pickup=${encodeURIComponent(route.origin)}&destination=${encodeURIComponent(route.destination)}`}
                     className="px-3.5 py-2 rounded-xl bg-maple-600 hover:bg-maple-700 text-white text-xs font-semibold"
                   >
-                    Book Route
+                    Request Quote
                   </Link>
                 </div>
               </div>

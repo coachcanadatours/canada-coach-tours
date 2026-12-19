@@ -174,20 +174,20 @@ export default async function BlogArticlePage({
               <div className="sticky top-28 space-y-6">
                 <div className="rounded-2xl bg-navy-900 text-white p-6 sm:p-7 space-y-4">
                   <span className="text-xs font-bold uppercase tracking-wider text-maple-500">
-                    Free CAD Charter Estimate
+                    Free Custom Charter Estimate
                   </span>
                   <h3 className="font-display font-bold text-2xl leading-snug">
                     Planning This Trip for Your Group?
                   </h3>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Get an all-inclusive Canadian dollar quote tailored to your exact dates,
-                    headcount, and pickup hub—with bilingual drivers available.
+                    Get a personalized quote tailored to your exact dates, headcount, and pickup
+                    hub—with bilingual drivers available.
                   </p>
                   <Link
                     href="/quote"
                     className="w-full py-3.5 px-5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                   >
-                    Get a Free CAD Quote <ArrowRight className="w-4 h-4" />
+                    Get a Free Quote <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
                     href={SITE_CONFIG.phoneHref}

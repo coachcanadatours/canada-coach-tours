@@ -1,3 +1,5 @@
+import { MEDIA } from "@/lib/media";
+
 export interface ServiceItem {
   slug: string;
   name: string;
@@ -9,7 +11,7 @@ export interface ServiceItem {
   heroHeadline: string;
   heroSubheadline: string;
   image: string;
-  startingRateCad: string;
+  badgeText: string;
   highlights: { title: string; description: string }[];
   canadianVenues: string[];
   recommendedFleetSlugs: string[];
@@ -27,7 +29,7 @@ export const SERVICES: ServiceItem[] = [
     navGroup: true,
     metaTitle: "Corporate Charter Bus & Conference Shuttles Canada | Coach Canada Tours",
     metaDescription:
-      "Reliable corporate event transportation and multi-bus conference shuttles across Toronto, Montreal, Vancouver, Calgary & Ottawa. Bilingual drivers, Wi-Fi, CAD quotes.",
+      "Reliable corporate event transportation and multi-bus conference shuttles across Toronto, Montreal, Vancouver, Calgary & Ottawa. Bilingual drivers, Wi-Fi & custom quotes.",
     targetKeywords: [
       "corporate charter bus Canada",
       "conference shuttle bus Toronto",
@@ -36,9 +38,9 @@ export const SERVICES: ServiceItem[] = [
     ],
     heroHeadline: "Seamless Corporate Event & Conference Shuttles Across Canada",
     heroSubheadline:
-      "Move 14 to 5,000+ delegates on schedule between hotels, airports, and Canada's premier convention centres with dedicated dispatchers, executive coaches, and transparent CAD billing.",
-    image: "/images/fleet-executive-interior.jpg",
-    startingRateCad: "From $145 CAD / hr",
+      "Move 14 to 5,000+ delegates on schedule between hotels, airports, and Canada's premier convention centres with dedicated dispatchers, executive coaches, and consolidated corporate billing.",
+    image: MEDIA.fleetExecutiveInterior,
+    badgeText: "Dedicated Event Dispatch",
     highlights: [
       {
         title: "Convention Centre Specialists",
@@ -58,7 +60,7 @@ export const SERVICES: ServiceItem[] = [
       {
         title: "Consolidated Corporate Invoicing",
         description:
-          "Single-invoice CAD billing with HST/GST breakdown, COI certificates ($10M liability), and dedicated account management.",
+          "Single-invoice corporate billing with HST/GST breakdown, Certificates of Insurance (COI), and dedicated account management.",
       },
     ],
     canadianVenues: [
@@ -107,7 +109,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: "Do you provide Certificates of Insurance (COI) naming our venue or company?",
         answer:
-          "Yes. We issue customized Certificates of Insurance ($10M CAD commercial liability) naming your organization and venue upon booking confirmation.",
+          "Yes. We issue customized commercial liability Certificates of Insurance naming your organization and venue upon booking confirmation.",
       },
     ],
   },
@@ -128,8 +130,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Stress-Free Group Airport Transfers Across Canada's Major Hubs",
     heroSubheadline:
       "Direct, flight-tracked charter buses, mini-coaches, and executive Sprinters serving Toronto Pearson (YYZ), Billy Bishop (YTZ), Montreal (YUL), Vancouver (YVR), Calgary (YYC), and Ottawa (YOW).",
-    image: "/images/fleet-sprinter.jpg",
-    startingRateCad: "From $425 CAD / transfer",
+    image: MEDIA.fleetSprinter,
+    badgeText: "24/7 Flight Tracking",
     highlights: [
       {
         title: "Real-Time Flight Monitoring",
@@ -213,8 +215,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Effortless Wedding Guest Shuttles & Private Celebration Charters",
     heroSubheadline:
       "Keep every wedding guest safe, comfortable, and right on time between hotels, ceremonies, and reception venues—from Niagara-on-the-Lake and Muskoka to the Okanagan Valley and Banff.",
-    image: "/images/fleet-minibus.jpg",
-    startingRateCad: "From $895 CAD / package",
+    image: MEDIA.fleetMinibus,
+    badgeText: "Winery & Estate Loops",
     highlights: [
       {
         title: "Winery & Estate Specialists",
@@ -298,8 +300,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Safety-First School Field Trips & University Campus Shuttles",
     heroSubheadline:
       "Trusted by Canadian school boards, independent academies, and universities for overnight Ottawa and Quebec City trips, museum excursions, and recurring inter-campus shuttles.",
-    image: "/images/dest-quebec.jpg",
-    startingRateCad: "From $1,150 CAD / day",
+    image: MEDIA.destQuebec,
+    badgeText: "Vetted & Seat-Belt Equipped",
     highlights: [
       {
         title: "Criminal Record & Vulnerable Sector Vetted Drivers",
@@ -381,8 +383,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Built for Canadian Hockey & Collegiate Sports Teams",
     heroSubheadline:
       "Spacious 56-passenger motorcoaches with huge underfloor bays for 25+ hockey bags, goalie pads, and stick bags—plus Wi-Fi, video review screens, and winter-tested highway drivers.",
-    image: "/images/hero-motorcoach.jpg",
-    startingRateCad: "From $1,450 CAD / day",
+    image: MEDIA.heroMotorcoach,
+    badgeText: "Hockey Gear Bays",
     highlights: [
       {
         title: "Massive Underfloor Hockey Gear Bays",
@@ -443,7 +445,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: "Can we book a charter bus for an entire multi-city hockey season?",
         answer:
-          "Yes. We offer discounted seasonal team contracts for AAA minor hockey, prep academies, Junior A/OHL clubs, and university varsity programs.",
+          "Yes. We offer custom seasonal team charter agreements for AAA minor hockey, prep academies, Junior A/OHL clubs, and university varsity programs.",
       },
     ],
   },
@@ -464,8 +466,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Private Multi-Day Motorcoach Tours Across Iconic Canada",
     heroSubheadline:
       "Explore Banff, Jasper, Whistler, Niagara Falls, Ottawa, Montreal, and Old Quebec at your group's pace in panoramic highway coaches piloted by experienced touring drivers.",
-    image: "/images/dest-niagara.jpg",
-    startingRateCad: "From $1,650 CAD / day",
+    image: MEDIA.destNiagara,
+    badgeText: "Coast-to-Coast Touring",
     highlights: [
       {
         title: "Panoramic Touring Windows",
@@ -525,7 +527,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: "Who arranges the driver's hotel room on multi-day Canadian tours?",
         answer:
-          "Typically the chartering group or tour operator reserves a single private hotel room for the driver at the group's hotel, or we can bundle driver lodging into your all-inclusive CAD quote.",
+          "Typically the chartering group or tour operator reserves a single private hotel room for the driver at the group's hotel, or we can bundle driver lodging into your custom quote.",
       },
       {
         question: "Can our charter coach board BC Ferries to Victoria and Vancouver Island?",
@@ -541,7 +543,7 @@ export const SERVICES: ServiceItem[] = [
     navGroup: true,
     metaTitle: "Employee Commuter Shuttles & Recurring Charter Buses Canada | Coach Canada Tours",
     metaDescription:
-      "Turnkey daily employee commuter shuttles, GO Train / REM / SkyTrain last-mile loops, and industrial workforce transport across Canada. Live GPS & CAD contracts.",
+      "Turnkey daily employee commuter shuttles, GO Train / REM / SkyTrain last-mile loops, and industrial workforce transport across Canada. Live GPS & custom contracts.",
     targetKeywords: [
       "employee shuttle bus Canada",
       "corporate commuter shuttle Toronto",
@@ -551,8 +553,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Reliable Employee Commuter & Recurring Workforce Shuttles",
     heroSubheadline:
       "Attract talent, bridge transit last-mile gaps (GO Transit, Montreal REM, SkyTrain, O-Train), and cut parking congestion with dedicated daily shuttle programs.",
-    image: "/images/fleet-minibus.jpg",
-    startingRateCad: "Custom Monthly CAD Contracts",
+    image: MEDIA.fleetMinibus,
+    badgeText: "Custom Monthly Programs",
     highlights: [
       {
         title: "Last-Mile Transit Connections",
@@ -632,8 +634,8 @@ export const SERVICES: ServiceItem[] = [
     heroHeadline: "Winter-Ready Ski & Mountain Resort Charter Bus Transfers",
     heroSubheadline:
       "Conquer Canadian winter highways safely with private group charters to Whistler Blackcomb, Banff & Lake Louise, Mont-Tremblant, and Blue Mountain.",
-    image: "/images/hero-motorcoach.jpg",
-    startingRateCad: "From $1,250 CAD / trip",
+    image: MEDIA.heroMotorcoach,
+    badgeText: "Mountain Winter Fleet",
     highlights: [
       {
         title: "Mountain-Certified Winter Fleet",
@@ -687,7 +689,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: "Do your ski charter buses allow ski and snowboard bags at no extra charge?",
         answer:
-          "Yes! All ski bags, snowboard cases, and boot bags ride in our underfloor luggage bays at zero extra baggage fee.",
+          "Yes! All ski bags, snowboard cases, and boot bags ride in our underfloor luggage bays at no additional baggage fee.",
       },
       {
         question: "Can we stop for groceries or lift-ticket pickup on the way from YYC or YVR?",

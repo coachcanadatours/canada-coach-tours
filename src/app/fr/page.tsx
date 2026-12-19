@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Location d'Autocar Nolisé au Canada | Coach Canada Tours (fr-CA)",
   description:
-    "Louez un autocar de luxe avec chauffeur bilingue au Québec, à Montréal (YUL), Québec, Ottawa, Toronto et partout au Canada. Soumission gratuite en CAD.",
+    "Louez un autocar de luxe avec chauffeur bilingue au Québec, à Montréal (YUL), Québec, Ottawa, Toronto et partout au Canada. Une filiale de Canada Tours Coach LTD.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/fr`,
     languages: {
@@ -30,7 +30,7 @@ export default function FrenchCanadaPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-sky-300">
           <Globe className="w-4 h-4" />
-          Service Bilingue Français / Anglais — Québec &amp; Canada (CAD)
+          Une filiale de {SITE_CONFIG.parentCompany} — Service Bilingue Français / Anglais
         </span>
         <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
           Location d&apos;Autocar Nolisé avec Chauffeur Bilingue au Canada
@@ -44,7 +44,7 @@ export default function FrenchCanadaPage() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-slate-200">
           {[
             "Chauffeurs bilingues (français / anglais) certifiés CTQ & NSC",
-            "Tarification transparente en dollars canadiens (CAD)",
+            "Soumissions gratuites et personnalisées pour chaque itinéraire",
             "Navettes corporatives, congrès, écoles, équipes de hockey et mariages",
             "Autocars équipés pour l'hiver québécois avec Wi-Fi, prises 110V et toilette",
           ].map((item) => (
@@ -60,7 +60,7 @@ export default function FrenchCanadaPage() {
             href="/quote"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold"
           >
-            Obtenir une soumission gratuite (CAD)
+            Obtenir une soumission gratuite
             <ArrowRight className="w-4 h-4" />
           </Link>
           <a

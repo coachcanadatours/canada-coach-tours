@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
+import { MEDIA } from "@/lib/media";
 
 export function buildPageMetadata({
   title,
   description,
   path,
   keywords,
-  image = "/images/hero-motorcoach.jpg",
+  image = MEDIA.heroMotorcoach,
   type = "website",
 }: {
   title: string;
@@ -74,11 +75,17 @@ export function buildLocalBusinessSchema(options?: {
       ? `${SITE_CONFIG.name} — ${options.city}`
       : SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
+    parentOrganization: {
+      "@type": "Organization",
+      name: SITE_CONFIG.parentCompany,
+    },
     url,
-    telephone: "+1-888-412-6224",
+    telephone: "+1-416-444-3000",
     email: SITE_CONFIG.email,
-    image: `${SITE_CONFIG.domain}/images/hero-motorcoach.jpg`,
-    priceRange: "$$ - $$$ (CAD)",
+    logo: MEDIA.logo.startsWith("http") ? MEDIA.logo : `${SITE_CONFIG.domain}${MEDIA.logo}`,
+    image: MEDIA.heroMotorcoach.startsWith("http")
+      ? MEDIA.heroMotorcoach
+      : `${SITE_CONFIG.domain}${MEDIA.heroMotorcoach}`,
     currenciesAccepted: "CAD",
     paymentAccepted: "Credit Card, Corporate Invoice, EFT, Interac",
     areaServed: options?.city
@@ -113,7 +120,7 @@ export function buildLocalBusinessSchema(options?: {
       : {}),
     description:
       options?.description ??
-      "Canada's premier private charter bus, luxury motorcoach, minibus, and executive Sprinter rental company serving Toronto, Montreal, Vancouver, Calgary, Ottawa, and nationwide.",
+      "Coach Canada Tours, a subsidiary of Canada Tours Coach LTD, provides private charter bus, luxury motorcoach, minibus, and executive Sprinter rentals across Canada.",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -146,13 +153,11 @@ export function buildServiceSchema({
   description,
   urlPath,
   areaServed = "Canada",
-  priceRange = "$145 – $2,550 CAD",
 }: {
   name: string;
   description: string;
   urlPath: string;
   areaServed?: string;
-  priceRange?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -164,8 +169,12 @@ export function buildServiceSchema({
     provider: {
       "@type": "LocalBusiness",
       name: SITE_CONFIG.name,
+      parentOrganization: {
+        "@type": "Organization",
+        name: SITE_CONFIG.parentCompany,
+      },
       url: SITE_CONFIG.domain,
-      telephone: "+1-888-412-6224",
+      telephone: "+1-416-444-3000",
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: SITE_CONFIG.rating.value,
@@ -179,7 +188,7 @@ export function buildServiceSchema({
     offers: {
       "@type": "Offer",
       priceCurrency: "CAD",
-      description: priceRange,
+      description: "Custom charter quote tailored to your itinerary",
       availability: "https://schema.org/InStock",
     },
   };
@@ -230,12 +239,13 @@ export function buildArticleSchema({
   dateModified: string;
   authorName: string;
 }) {
+  const imageUrl = image.startsWith("http") ? image : `${SITE_CONFIG.domain}${image}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: title,
     description,
-    image: `${SITE_CONFIG.domain}${image}`,
+    image: imageUrl,
     datePublished,
     dateModified,
     inLanguage: "en-CA",
