@@ -17,6 +17,7 @@ import {
   type EnquiryRecord,
   type EnquiryStatus,
 } from "@/lib/enquiries";
+import { sendEnquiryEmails } from "@/lib/email";
 
 const CreateEnquirySchema = z.object({
   tripType: z.string().trim().min(1).max(160),
@@ -118,6 +119,57 @@ export async function POST(req: Request) {
       persistedToFirestore = false;
     }
 
+    let emailNotifications = {
+      configured: false,
+      adminSent: false,
+      customerSent: false,
+    };
+
+    try {
+      const emailResult = await Promise.race([
+        sendEnquiryEmails({
+          referenceNumber,
+          tripType: parsed.data.tripType,
+          tripMode: parsed.data.tripMode,
+          pickup: parsed.data.pickup,
+          destination: parsed.data.destination,
+          departureDate: parsed.data.departureDate,
+          returnDate: parsed.data.tripMode === "oneway" ? null : parsed.data.returnDate || null,
+          passengers: parsed.data.passengers,
+          vehicleName: parsed.data.vehicleName,
+          estimatedCoaches: parsed.data.estimatedCoaches,
+          amenities: parsed.data.amenities,
+          fullName: parsed.data.fullName,
+          organization: parsed.data.organization || null,
+          email: parsed.data.email,
+          phone: parsed.data.phone,
+          notes: parsed.data.notes || null,
+          submittedDate,
+        }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Resend email timeout")), 6000)
+        ),
+      ]);
+
+      emailNotifications = {
+        configured: emailResult.configured,
+        adminSent: emailResult.adminSent,
+        customerSent: emailResult.customerSent,
+      };
+
+      metric("enquiries.email_sent", 1, {
+        admin_sent: String(emailResult.adminSent),
+        customer_sent: String(emailResult.customerSent),
+        fallback_sender: String(emailResult.usedFallbackSender),
+      });
+    } catch {
+      metric("enquiries.email_sent", 1, {
+        admin_sent: "false",
+        customer_sent: "false",
+        fallback_sender: "false",
+      });
+    }
+
     metric("enquiries.submitted", 1, {
       outcome: persistedToFirestore ? "persisted" : "fallback_accepted",
       trip_type: parsed.data.tripType.slice(0, 40),
@@ -130,6 +182,7 @@ export async function POST(req: Request) {
       referenceNumber,
       submittedDate,
       persistedToFirestore,
+      emailNotifications,
     });
   } catch {
     metric("enquiries.submitted", 1, { outcome: "error" });
