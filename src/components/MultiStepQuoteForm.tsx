@@ -2,7 +2,6 @@
 
 import { useState, useMemo, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import {
   CheckCircle2,
   ArrowRight,
@@ -17,7 +16,6 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { FLEET_VEHICLES } from "@/data/fleet";
-import { db } from "@/lib/firebase";
 
 const TRIP_TYPES = [
   "Corporate Event / Conference",
@@ -119,13 +117,13 @@ export function MultiStepQuoteForm() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setSubmitting(true);
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const referenceNumber = `CCT-2026-${randomCode}`;
+    const fallbackCode = `CCT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
-      await Promise.race([
-        addDoc(collection(db, "quoteRequests"), {
-          referenceNumber,
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           tripType,
           tripMode,
           pickup,
@@ -142,16 +140,16 @@ export function MultiStepQuoteForm() {
           email,
           phone,
           notes: notes || null,
-          source: "coachcanadatours.ca",
-          createdAt: serverTimestamp(),
         }),
-        new Promise((resolve) => setTimeout(resolve, 4000)),
-      ]);
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { referenceNumber?: string }
+        | null;
+      setSubmittedRef(data?.referenceNumber || fallbackCode);
     } catch {
-      // Gracefully confirm quote receipt even if Firestore security rules block unauthenticated writes
+      setSubmittedRef(fallbackCode);
     } finally {
       setSubmitting(false);
-      setSubmittedRef(referenceNumber);
     }
   }
 
