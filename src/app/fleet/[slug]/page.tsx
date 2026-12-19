@@ -24,9 +24,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const vehicle = getFleetBySlug(slug);
   if (!vehicle) return {};
+  const shortDesc = `${vehicle.capacity} ${vehicle.shortName.toLowerCase()} charter in Canada. ${vehicle.luggageCapacity}. Serving Toronto, Montreal, Vancouver, Calgary & Ottawa.`;
   return buildPageMetadata({
-    title: `${vehicle.name} Rental Canada (Specs & Amenities) | Coach Canada Tours`,
-    description: `${vehicle.tagline} Serving Toronto, Pickering, Ottawa, Montreal, Vancouver, Calgary & nationwide.`,
+    title: `${vehicle.name} Rental | Coach Canada Tours`,
+    description: shortDesc.slice(0, 158),
     path: `/fleet/${vehicle.slug}`,
     image: vehicle.image,
   });
@@ -141,6 +142,44 @@ export default async function FleetDetailPage({
                   </span>
                 ))}
               </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-sand-50/70 p-6 space-y-4">
+              <h2 className="font-display font-bold text-xl text-navy-900">
+                Licensed Nationwide Dispatch &amp; Canadian Safety Standards
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Every {vehicle.name.toLowerCase()} booked through Coach Canada Tours (a subsidiary
+                of Canada Tours Coach LTD in Pickering, ON) is operated by a CVOR, CTQ, and National
+                Safety Code (NSC) licensed Canadian carrier. Vehicles undergo digital pre-trip
+                mechanical inspections, carry commercial passenger liability insurance, and are
+                winter-equipped for Canadian highway corridors.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Need bilingual English/French operators, airport commercial bay staging, or
+                multi-coach fleet coordination? Our 24/7 dispatch centre deploys this vehicle class
+                across major hubs including{" "}
+                <Link href="/locations/toronto-charter-bus" className="text-maple-600 font-semibold hover:underline">
+                  Toronto &amp; GTA
+                </Link>
+                ,{" "}
+                <Link href="/locations/montreal-coach-hire" className="text-maple-600 font-semibold hover:underline">
+                  Montreal
+                </Link>
+                ,{" "}
+                <Link href="/locations/ottawa-coach-charter" className="text-maple-600 font-semibold hover:underline">
+                  Ottawa
+                </Link>
+                ,{" "}
+                <Link href="/locations/vancouver-bus-rental" className="text-maple-600 font-semibold hover:underline">
+                  Vancouver
+                </Link>
+                , and{" "}
+                <Link href="/locations/calgary-charter-bus" className="text-maple-600 font-semibold hover:underline">
+                  Calgary &amp; Banff
+                </Link>
+                .
+              </p>
             </div>
           </div>
 

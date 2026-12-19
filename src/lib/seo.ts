@@ -65,6 +65,21 @@ export function buildPageMetadata({
   };
 }
 
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_CONFIG.domain}#website`,
+    name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.parentCompany,
+    url: SITE_CONFIG.domain,
+    inLanguage: ["en-CA", "fr-CA"],
+    publisher: {
+      "@id": `${SITE_CONFIG.domain}#localbusiness`,
+    },
+  };
+}
+
 export function buildLocalBusinessSchema(options?: {
   city?: string;
   provinceCode?: string;
@@ -192,11 +207,16 @@ export function buildServiceSchema({
       "@type": "Place",
       name: areaServed,
     },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "CAD",
-      description: "Custom charter quote tailored to your itinerary",
-      availability: "https://schema.org/InStock",
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${SITE_CONFIG.domain}/quote`,
+      servicePhone: {
+        "@type": "ContactPoint",
+        telephone: "+1-416-444-3000",
+        contactType: "reservations",
+        areaServed: "CA",
+        availableLanguage: ["English", "French"],
+      },
     },
   };
 }
@@ -264,6 +284,10 @@ export function buildArticleSchema({
       "@type": "Organization",
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.domain,
+      logo: {
+        "@type": "ImageObject",
+        url: MEDIA.logo.startsWith("http") ? MEDIA.logo : `${SITE_CONFIG.domain}${MEDIA.logo}`,
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",

@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Canadian Charter Bus Locations | Toronto, Ottawa, Montreal, Vancouver & Calgary",
+  title: "Charter Bus Locations Across Canada | Coach Canada Tours",
   description:
-    "Explore Coach Canada Tours local hubs across Ontario, Quebec, British Columbia, and Alberta. Serving YYZ, YUL, YVR, YYC, YOW airports and major venues.",
+    "Explore Coach Canada Tours local hubs across Ontario, Quebec, BC & Alberta. Serving Toronto, Ottawa, Montreal, Vancouver, Calgary & major airports.",
   path: "/locations",
   keywords: [
     "charter bus locations Canada",

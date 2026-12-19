@@ -24,11 +24,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Coach Canada Tours | Private Charter Bus Rental & Coach Hire Canada",
+    default: "Charter Bus Rental Canada With Driver | Coach Canada Tours",
     template: "%s",
   },
   description:
-    "Rent a luxury charter bus with driver anywhere in Canada. 56-passenger motorcoaches, minibuses & Sprinters across Toronto, Ottawa, Montreal, Vancouver & Calgary. A subsidiary of Canada Tours Coach LTD.",
+    "Rent a private charter bus with driver across Canada. 14–56 passenger motorcoaches, minibuses & Sprinters in Toronto, Montreal, Vancouver, Calgary & Ottawa.",
   keywords: [
     "coach bus hire Canada",
     "charter bus rental with driver Canada",

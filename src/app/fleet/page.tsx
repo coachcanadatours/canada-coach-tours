@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Canadian Charter Bus Fleet | 56-Passenger Coaches, Minibuses & Sprinters",
+  title: "Charter Bus Fleet Canada | Coaches, Minibuses & Sprinters",
   description:
-    "Compare our modern Canadian charter bus fleet: 56-passenger luxury motorcoaches, 46–55 executive coaches, 24–33 minibuses, 14-passenger Sprinters & AODA wheelchair coaches.",
+    "Compare our modern Canadian fleet: 56-passenger motorcoaches, 46–55 executive coaches, 24–33 minibuses, 14-passenger Sprinters & AODA accessible coaches.",
   path: "/fleet",
   keywords: [
     "56 passenger motorcoach Canada",

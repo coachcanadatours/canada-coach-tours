@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Charter Bus Services Across Canada | Corporate, Weddings, Schools & Sports",
+  title: "Charter Bus Services Across Canada | Coach Canada Tours",
   description:
-    "Explore private Canadian charter bus services: corporate conferences, airport transfers, winery weddings, school trips, hockey team charters, ski shuttles & multi-day tours.",
+    "Private Canadian charter bus services for corporate conferences, airport transfers, weddings, school trips, hockey teams, ski shuttles & multi-day tours.",
   path: "/services",
   keywords: [
     "charter bus services Canada",

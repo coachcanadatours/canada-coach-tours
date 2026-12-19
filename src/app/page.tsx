@@ -23,12 +23,17 @@ import { AiVehicleRecommender } from "@/components/AiVehicleRecommender";
 import { InteractiveFleetGrid } from "@/components/InteractiveFleetGrid";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
-import { buildFaqSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
+import {
+  buildFaqSchema,
+  buildPageMetadata,
+  buildServiceSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Coach Bus Hire Canada | Private Charter Bus Rental With Driver — Coach Canada Tours",
+  title: "Charter Bus Rental Canada With Driver | Coach Canada Tours",
   description:
-    "Book a private charter bus rental with driver anywhere in Canada. 56-passenger luxury motorcoaches, minibuses & Sprinters across Toronto, Ottawa, Montreal, Vancouver & Calgary. A subsidiary of Canada Tours Coach LTD.",
+    "Rent a private charter bus with driver across Canada. 14–56 passenger motorcoaches, minibuses & Sprinters in Toronto, Montreal, Vancouver, Calgary & Ottawa.",
   path: "/",
   keywords: [
     "coach bus hire Canada",
@@ -42,6 +47,7 @@ export const metadata = buildPageMetadata({
 
 export default function HomePage() {
   const schemas = [
+    buildWebSiteSchema(),
     buildServiceSchema({
       name: "Private Charter Bus & Motorcoach Rental Canada",
       description:
@@ -61,6 +67,8 @@ export default function HomePage() {
           <img
             src={MEDIA.heroMotorcoach}
             alt="Luxury 56-passenger Coach Canada Tours motorcoach cruising through Banff National Park in the Canadian Rockies"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-45"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/45" />

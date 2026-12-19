@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Popular Canadian Charter Bus Routes | Toronto–Niagara, Vancouver–Whistler, Calgary–Banff",
+  title: "Popular Canadian Charter Bus Routes | Coach Canada Tours",
   description:
-    "Explore private intercity charter bus routes across Canada: Toronto to Niagara Falls, Toronto to Montreal, Vancouver to Whistler & Calgary to Banff. Request a free custom quote.",
+    "Private intercity charter bus routes across Canada: Toronto to Niagara Falls, Toronto to Montreal, Vancouver to Whistler & Calgary to Banff.",
   path: "/routes",
   keywords: [
     "Toronto to Niagara Falls charter bus",

@@ -19,9 +19,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildFaqSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "About Coach Canada Tours | Canada Tours Coach LTD Safety, Bilingual Drivers & FAQs",
+  title: "About Coach Canada Tours | Safety, Bilingual Drivers & FAQs",
   description:
-    "Coach Canada Tours is a subsidiary of Canada Tours Coach LTD in Pickering, ON. Learn about our CVOR/CTQ/NSC compliance, bilingual EN/FR drivers & AODA fleet.",
+    "Coach Canada Tours is a subsidiary of Canada Tours Coach LTD in Pickering, ON. CVOR/CTQ/NSC certified carriers, bilingual EN/FR drivers & AODA fleet.",
   path: "/about",
   keywords: [
     "Coach Canada Tours about",

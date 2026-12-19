@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Canadian Charter Bus Blog & Travel Guides (2026 Planning & Itineraries)",
+  title: "Charter Bus Blog & Travel Guides Canada | Coach Canada Tours",
   description:
-    "In-depth Canadian group travel guides: charter quote planning, wedding shuttle timelines, hockey team charters, winter safety standards & YYZ arrival checklists.",
+    "Canadian group travel guides: charter quote planning, wedding shuttle timelines, hockey team charters, winter safety standards & YYZ airport checklists.",
   path: "/blog",
   keywords: [
     "charter bus planning Canada 2026",
