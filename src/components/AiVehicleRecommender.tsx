@@ -169,7 +169,7 @@ export function AiVehicleRecommender() {
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  Recommend My Bus
+                  Recommend MyFleet
                 </>
               )}
             </button>
