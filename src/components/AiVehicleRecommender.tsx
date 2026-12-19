@@ -111,7 +111,7 @@ export function AiVehicleRecommender() {
         </div>
 
         <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
-          Not Sure What Size Bus You Need? Describe Your Group &amp; Gear
+          Not Sure What Size Fleet You Need? Describe Your Group &amp; Gear
         </h2>
         <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
           Visitors often guess based on seats alone—forgetting hockey bags, goalie pads, skis, or
