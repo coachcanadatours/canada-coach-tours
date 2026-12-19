@@ -96,7 +96,10 @@ export function AiVehicleRecommender() {
   const rec = result?.recommendation;
 
   return (
-    <div className="rounded-3xl bg-navy-950 text-white border border-navy-800 shadow-2xl overflow-hidden">
+    <div
+      id="recommend-my-fleet"
+      className="scroll-mt-28 rounded-3xl bg-navy-950 text-white border border-navy-800 shadow-2xl overflow-hidden"
+    >
       {/* Header Strip */}
       <div className="px-6 sm:px-8 pt-7 pb-6 border-b border-navy-800/90 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -169,7 +172,7 @@ export function AiVehicleRecommender() {
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  Recommend MyFleet
+                  Recommend My Fleet
                 </>
               )}
             </button>

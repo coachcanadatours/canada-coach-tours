@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Globe,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
@@ -73,7 +74,15 @@ export function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-4 shrink-0">
-            <span className="hidden sm:inline text-slate-400">24/7 Canadian Dispatch</span>
+            <Link
+              href="/#recommend-my-fleet"
+              onClick={() => setActiveMenu(null)}
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-maple-600/25 hover:bg-maple-600/40 border border-maple-500/50 text-white font-semibold transition-colors"
+            >
+              <Sparkles className="w-3 h-3 text-maple-400" />
+              Recommend My Fleet
+            </Link>
+            <span className="hidden lg:inline text-slate-400">24/7 Canadian Dispatch</span>
             <a
               href={SITE_CONFIG.phoneHref}
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-maple-500 transition-colors"
@@ -241,6 +250,19 @@ export function Navbar() {
                           </span>
                         </Link>
                       ))}
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-slate-100">
+                      <Link
+                        href="/#recommend-my-fleet"
+                        onClick={() => setActiveMenu(null)}
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-navy-950 hover:bg-navy-900 text-white transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-2 text-xs font-semibold">
+                          <Sparkles className="w-3.5 h-3.5 text-maple-400" />
+                          Recommend My Fleet (AI Search)
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-maple-400" />
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -495,6 +517,14 @@ export function Navbar() {
             </Link>
 
             <div className="pt-3 flex flex-col gap-2.5">
+              <Link
+                href="/#recommend-my-fleet"
+                onClick={() => setMobileOpen(false)}
+                className="w-full py-3 rounded-xl bg-navy-900 text-white text-center font-semibold inline-flex items-center justify-center gap-2"
+              >
+                <Sparkles className="w-4 h-4 text-maple-400" />
+                Recommend My Fleet (AI Search)
+              </Link>
               <Link
                 href="/quote"
                 onClick={() => setMobileOpen(false)}

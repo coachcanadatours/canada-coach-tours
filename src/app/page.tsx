@@ -10,6 +10,7 @@ import {
   Route,
   BookOpen,
   Globe,
+  Sparkles,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
@@ -100,7 +101,17 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <a
+                  href="#recommend-my-fleet"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-maple-600/20 hover:bg-maple-600/30 border border-maple-500/60 text-white font-semibold text-sm transition-all shadow-sm"
+                >
+                  <Sparkles className="w-4 h-4 text-maple-400" />
+                  <span>Recommend My Fleet</span>
+                  <span className="px-2 py-0.5 rounded-full bg-maple-600 text-[10px] font-bold uppercase tracking-wider text-white">
+                    AI Search
+                  </span>
+                </a>
                 <a
                   href={SITE_CONFIG.phoneHref}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-colors"
