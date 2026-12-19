@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -51,6 +52,9 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     url: SITE_CONFIG.domain,
   },
+  verification: {
+    google: "LwwMOzG8qmVGPt6MlRp1kYPi-ZabG4bouRWf1dbc6Js",
+  },
   robots: {
     index: true,
     follow: true,
@@ -71,6 +75,31 @@ export default function RootLayout({
   return (
     <html lang="en-CA" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col bg-white text-slate-900">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NZ6S6R92"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <Script
+          id="gtm-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ6S6R92"
+        />
         <JsonLd data={buildLocalBusinessSchema()} />
         <Navbar />
         <main className="flex-1">{children}</main>
