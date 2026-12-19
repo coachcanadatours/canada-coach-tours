@@ -10,20 +10,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.domain;
   const now = new Date();
 
+  const bilingualAlternates = {
+    languages: {
+      "en-CA": base,
+      "fr-CA": `${base}/fr`,
+      "x-default": base,
+    },
+  };
+
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: base,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
-      alternates: {
-        languages: {
-          "en-CA": base,
-          "fr-CA": `${base}/fr`,
-        },
-      },
+      alternates: bilingualAlternates,
     },
-    { url: `${base}/fr`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    {
+      url: `${base}/fr`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: bilingualAlternates,
+    },
     { url: `${base}/services`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/fleet`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/locations`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },

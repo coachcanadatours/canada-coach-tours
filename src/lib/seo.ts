@@ -20,18 +20,25 @@ export function buildPageMetadata({
   const canonicalUrl = `${SITE_CONFIG.domain}${path === "/" ? "" : path}`;
   const ogImageUrl = image.startsWith("http") ? image : `${SITE_CONFIG.domain}${image}`;
 
+  const isHomepage = path === "/";
+  const alternates: Metadata["alternates"] = isHomepage
+    ? {
+        canonical: canonicalUrl,
+        languages: {
+          "en-CA": SITE_CONFIG.domain,
+          "fr-CA": `${SITE_CONFIG.domain}/fr`,
+          "x-default": SITE_CONFIG.domain,
+        },
+      }
+    : {
+        canonical: canonicalUrl,
+      };
+
   return {
     title,
     description,
     keywords,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "en-CA": canonicalUrl,
-        "fr-CA": `${SITE_CONFIG.domain}/fr${path === "/" ? "" : path}`,
-        "x-default": canonicalUrl,
-      },
-    },
+    alternates,
     openGraph: {
       title,
       description,
@@ -104,10 +111,10 @@ export function buildLocalBusinessSchema(options?: {
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE_CONFIG.headquarters.streetAddress,
-      addressLocality: options?.city ?? SITE_CONFIG.headquarters.addressLocality,
-      addressRegion: options?.provinceCode ?? SITE_CONFIG.headquarters.addressRegion,
+      addressLocality: SITE_CONFIG.headquarters.addressLocality,
+      addressRegion: SITE_CONFIG.headquarters.addressRegion,
       postalCode: SITE_CONFIG.headquarters.postalCode,
-      addressCountry: "CA",
+      addressCountry: SITE_CONFIG.headquarters.addressCountry,
     },
     ...(options?.lat && options?.lng
       ? {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, ArrowRight, CheckCircle2, Globe } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { MEDIA } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Location d'Autocar Nolisé au Canada | Coach Canada Tours (fr-CA)",
@@ -16,11 +17,29 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    type: "website",
+    url: `${SITE_CONFIG.domain}/fr`,
+    siteName: SITE_CONFIG.name,
     locale: "fr_CA",
     alternateLocale: ["en_CA"],
     title: "Location d'Autocar Nolisé au Canada | Coach Canada Tours",
     description:
       "Autocars de luxe 56 passagers, minibus et fourgons Sprinter avec chauffeurs bilingues à Montréal, Québec, Ottawa et Toronto.",
+    images: [
+      {
+        url: MEDIA.heroMotorcoach,
+        width: 1600,
+        height: 900,
+        alt: "Autocar de luxe Coach Canada Tours au Canada",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Location d'Autocar Nolisé au Canada | Coach Canada Tours",
+    description:
+      "Autocars de luxe 56 passagers, minibus et fourgons Sprinter avec chauffeurs bilingues au Canada.",
+    images: [MEDIA.heroMotorcoach],
   },
 };
 
