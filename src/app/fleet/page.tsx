@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, X, ArrowRight } from "lucide-react";
 import { FLEET_VEHICLES } from "@/data/fleet";
 import { InteractiveFleetGrid } from "@/components/InteractiveFleetGrid";
+import { AiVehicleRecommender } from "@/components/AiVehicleRecommender";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
@@ -44,6 +45,10 @@ export default function FleetIndexPage() {
 
       <section className="py-16 bg-sand-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <AiVehicleRecommender />
+          </div>
+
           <InteractiveFleetGrid />
 
           {/* Comparison Table (No Prices) */}

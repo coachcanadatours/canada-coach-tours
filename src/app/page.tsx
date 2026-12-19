@@ -18,6 +18,7 @@ import { POPULAR_ROUTES } from "@/data/routes";
 import { BLOG_POSTS } from "@/data/blog";
 import { MEDIA } from "@/lib/media";
 import { QuickQuoteHeroForm } from "@/components/QuickQuoteHeroForm";
+import { AiVehicleRecommender } from "@/components/AiVehicleRecommender";
 import { InteractiveFleetGrid } from "@/components/InteractiveFleetGrid";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
@@ -158,6 +159,10 @@ export default function HomePage() {
               Every coach is winterized for Canadian highways, thoroughly sanitized, and backed by
               comprehensive commercial liability insurance.
             </p>
+          </div>
+
+          <div className="mb-12">
+            <AiVehicleRecommender />
           </div>
 
           <InteractiveFleetGrid />

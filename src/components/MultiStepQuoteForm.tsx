@@ -69,14 +69,21 @@ export function MultiStepQuoteForm() {
   const [selectedFleetSlug, setSelectedFleetSlug] = useState(
     searchParams.get("fleet") || ""
   );
-  const [amenities, setAmenities] = useState<string[]>(["wifi", "power"]);
+  const [amenities, setAmenities] = useState<string[]>(() => {
+    const param = searchParams.get("amenities");
+    if (param) {
+      const parsed = param.split(",").filter(Boolean);
+      if (parsed.length > 0) return parsed;
+    }
+    return ["wifi", "power"];
+  });
 
   // Step 3 fields
   const [fullName, setFullName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(searchParams.get("notes") || "");
 
   const recommendedFleet = useMemo(() => {
     if (amenities.includes("wheelchair")) {
