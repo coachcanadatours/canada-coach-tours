@@ -15,6 +15,7 @@ import { SERVICES } from "@/data/services";
 import { FLEET_VEHICLES } from "@/data/fleet";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { QuickQuoteHeroForm } from "@/components/QuickQuoteHeroForm";
+import { GoogleMapWidget } from "@/components/GoogleMapWidget";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -189,6 +190,15 @@ export default async function LocationCityPage({
             </div>
 
             <div className="lg:col-span-5 space-y-6">
+              <GoogleMapWidget
+                mode="location"
+                title={`${hub.city}, ${hub.provinceCode} Charter Bus Hub`}
+                subtitle={`${hub.hubBadge} • ${hub.airportCodes.join(", ")}`}
+                center={{ lat: hub.geo.lat, lng: hub.geo.lng }}
+                zoom={11}
+                heightClass="h-64"
+              />
+
               <div className="rounded-2xl bg-navy-900 text-white p-6 sm:p-7">
                 <h3 className="font-display font-bold text-xl flex items-center gap-2 mb-4">
                   <MapPin className="w-5 h-5 text-maple-500" />

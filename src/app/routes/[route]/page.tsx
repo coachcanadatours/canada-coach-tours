@@ -5,6 +5,7 @@ import { POPULAR_ROUTES, getRouteBySlug } from "@/data/routes";
 import { getLocationBySlug } from "@/data/locations";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { QuickQuoteHeroForm } from "@/components/QuickQuoteHeroForm";
+import { GoogleMapWidget } from "@/components/GoogleMapWidget";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -116,6 +117,16 @@ export default async function RouteDetailPage({
 
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          {/* Interactive Google Route Map */}
+          <GoogleMapWidget
+            mode="route"
+            originLabel={`${route.origin}, Canada`}
+            destinationLabel={`${route.destination}, Canada`}
+            originCoords={originHub ? { lat: originHub.geo.lat, lng: originHub.geo.lng } : null}
+            destinationCoords={destHub ? { lat: destHub.geo.lat, lng: destHub.geo.lng } : null}
+            heightClass="h-72 sm:h-80"
+          />
+
           {/* Vehicle Options Table (No Prices) */}
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="p-6 sm:p-8 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

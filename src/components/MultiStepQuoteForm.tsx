@@ -8,14 +8,17 @@ import {
   ArrowLeft,
   Bus,
   Calendar,
-  MapPin,
   Users,
   Phone,
   Sparkles,
   Loader2,
+  ArrowLeftRight,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { FLEET_VEHICLES } from "@/data/fleet";
+import { LocationAutocompleteInput } from "@/components/LocationAutocompleteInput";
+import { GoogleMapWidget } from "@/components/GoogleMapWidget";
+import type { LatLngPoint } from "@/lib/googleMaps";
 
 const TRIP_TYPES = [
   "Corporate Event / Conference",
@@ -55,6 +58,8 @@ export function MultiStepQuoteForm() {
   const [destination, setDestination] = useState(
     searchParams.get("destination") || ""
   );
+  const [pickupCoords, setPickupCoords] = useState<LatLngPoint | null>(null);
+  const [destinationCoords, setDestinationCoords] = useState<LatLngPoint | null>(null);
   const [departureDate, setDepartureDate] = useState(
     searchParams.get("date") || ""
   );
@@ -321,40 +326,95 @@ export function MultiStepQuoteForm() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Pickup Address, City or Airport *
-                </label>
-                <div className="relative">
-                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Pickup Address, City or Airport *
+                  </label>
+                  <LocationAutocompleteInput
                     required
                     value={pickup}
-                    onChange={(e) => setPickup(e.target.value)}
-                    placeholder="e.g. Metro Toronto Convention Centre or YYZ"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                    onChange={(val) => {
+                      setPickup(val);
+                      if (!val) setPickupCoords(null);
+                    }}
+                    onSelectPlace={(place) => {
+                      setPickup(place.address);
+                      setPickupCoords(
+                        place.lat !== undefined && place.lng !== undefined
+                          ? { lat: place.lat, lng: place.lng }
+                          : null
+                      );
+                    }}
+                    placeholder="Search any Canadian address, hotel or airport (YYZ, YUL, YVR)"
+                    iconColorClass="text-slate-400"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      Drop-Off / Primary Destination *
+                    </label>
+                    {(pickup || destination) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPickup(destination);
+                          setDestination(pickup);
+                          setPickupCoords(destinationCoords);
+                          setDestinationCoords(pickupCoords);
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-maple-600 hover:text-maple-700 cursor-pointer"
+                      >
+                        <ArrowLeftRight className="w-3 h-3" />
+                        Swap
+                      </button>
+                    )}
+                  </div>
+                  <LocationAutocompleteInput
+                    required
+                    value={destination}
+                    onChange={(val) => {
+                      setDestination(val);
+                      if (!val) setDestinationCoords(null);
+                    }}
+                    onSelectPlace={(place) => {
+                      setDestination(place.address);
+                      setDestinationCoords(
+                        place.lat !== undefined && place.lng !== undefined
+                          ? { lat: place.lat, lng: place.lng }
+                          : null
+                      );
+                    }}
+                    placeholder="Search Niagara-on-the-Lake, Banff, Old Montreal, or venue"
+                    iconColorClass="text-maple-600"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Drop-Off / Primary Destination *
-                </label>
-                <div className="relative">
-                  <MapPin className="w-4 h-4 text-maple-600 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={destination}
-                    onChange={(e) => setDestination(e.target.value)}
-                    placeholder="e.g. Niagara-on-the-Lake, Banff, or Old Montreal"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                  />
-                </div>
-              </div>
+              <GoogleMapWidget
+                mode="route"
+                originLabel={pickup}
+                destinationLabel={destination}
+                originCoords={pickupCoords}
+                destinationCoords={destinationCoords}
+                interactivePick
+                heightClass="h-56 sm:h-64"
+                onPickOrigin={(place) => {
+                  setPickup(place.address);
+                  if (place.lat !== undefined && place.lng !== undefined) {
+                    setPickupCoords({ lat: place.lat, lng: place.lng });
+                  }
+                }}
+                onPickDestination={(place) => {
+                  setDestination(place.address);
+                  if (place.lat !== undefined && place.lng !== undefined) {
+                    setDestinationCoords({ lat: place.lat, lng: place.lng });
+                  }
+                }}
+              />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

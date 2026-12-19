@@ -2,7 +2,8 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, Calendar, Users, ArrowRight, ShieldCheck } from "lucide-react";
+import { Calendar, Users, ArrowRight, ShieldCheck } from "lucide-react";
+import { LocationAutocompleteInput } from "@/components/LocationAutocompleteInput";
 
 export function QuickQuoteHeroForm({
   defaultPickup = "",
@@ -55,18 +56,14 @@ export function QuickQuoteHeroForm({
           >
             Pickup City or Airport
           </label>
-          <div className="relative">
-            <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="hero-pickup"
-              type="text"
-              required
-              value={pickup}
-              onChange={(e) => setPickup(e.target.value)}
-              placeholder="e.g. Toronto Pearson (YYZ)"
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-            />
-          </div>
+          <LocationAutocompleteInput
+            id="hero-pickup"
+            required
+            value={pickup}
+            onChange={setPickup}
+            placeholder="e.g. Toronto Pearson (YYZ)"
+            iconColorClass="text-slate-400"
+          />
         </div>
 
         <div>
@@ -76,18 +73,14 @@ export function QuickQuoteHeroForm({
           >
             Destination
           </label>
-          <div className="relative">
-            <MapPin className="w-4 h-4 text-maple-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="hero-destination"
-              type="text"
-              required
-              value={destination}
-              onChange={(e) => setDestination(e.target.value)}
-              placeholder="e.g. Niagara Falls / Banff"
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-            />
-          </div>
+          <LocationAutocompleteInput
+            id="hero-destination"
+            required
+            value={destination}
+            onChange={setDestination}
+            placeholder="e.g. Niagara Falls / Banff"
+            iconColorClass="text-maple-600"
+          />
         </div>
 
         <div>

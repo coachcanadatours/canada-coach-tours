@@ -13,6 +13,7 @@ import {
 import { SITE_CONFIG } from "@/data/site";
 import { MEDIA } from "@/lib/media";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { GoogleMapWidget } from "@/components/GoogleMapWidget";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbSchema, buildFaqSchema, buildPageMetadata } from "@/lib/seo";
@@ -146,6 +147,15 @@ export default function AboutPage() {
                   {SITE_CONFIG.phoneDisplay}
                 </a>
               </div>
+
+              <GoogleMapWidget
+                mode="location"
+                title="Head Office — Canada Tours Coach LTD"
+                subtitle="1315 Pickering Parkway, Suite 300, Pickering, ON L1V 7G5"
+                center={{ lat: 43.8355, lng: -79.0868 }}
+                zoom={14}
+                heightClass="h-60"
+              />
             </div>
 
             <div className="lg:col-span-6">
