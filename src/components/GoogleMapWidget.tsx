@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, Navigation, Route, ExternalLink, MousePointerClick } from "lucide-react";
-import { loadGoogleMaps, type LatLngPoint, type PlaceSelection } from "@/lib/googleMaps";
+import {
+  hasGoogleMapsAuthFailed,
+  loadGoogleMaps,
+  onGoogleMapsAuthFailure,
+  type LatLngPoint,
+  type PlaceSelection,
+} from "@/lib/googleMaps";
 
 interface LocationMapProps {
   mode: "location";
@@ -38,7 +44,9 @@ export function GoogleMapWidget(props: GoogleMapWidgetProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const overlaysRef = useRef<any[]>([]);
 
-  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">(() =>
+    hasGoogleMapsAuthFailed() ? "unavailable" : "loading"
+  );
   const [routeSummary, setRouteSummary] = useState<{
     distanceText: string;
     durationText: string;
@@ -63,6 +71,14 @@ export function GoogleMapWidget(props: GoogleMapWidgetProps) {
     }
     overlaysRef.current = [];
   };
+
+  // Listen for Google Maps auth/referrer failure so we hide broken grey map cleanly
+  useEffect(() => {
+    return onGoogleMapsAuthFailure(() => {
+      setStatus("unavailable");
+      setPickTarget(null);
+    });
+  }, []);
 
   // Initialize map instance once
   useEffect(() => {

@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, X } from "lucide-react";
-import { loadGoogleMaps, type PlaceSelection } from "@/lib/googleMaps";
+import {
+  hasGoogleMapsAuthFailed,
+  loadGoogleMaps,
+  onGoogleMapsAuthFailure,
+  type PlaceSelection,
+} from "@/lib/googleMaps";
 
 interface LocationAutocompleteInputProps {
   id?: string;
@@ -29,17 +34,60 @@ export function LocationAutocompleteInput({
   const onChangeRef = useRef(onChange);
   const onSelectPlaceRef = useRef(onSelectPlace);
   const [mapsReady, setMapsReady] = useState(false);
+  const [mapsFailed, setMapsFailed] = useState(() => hasGoogleMapsAuthFailed());
 
   onChangeRef.current = onChange;
   onSelectPlaceRef.current = onSelectPlace;
 
+  // Always recover cleanly if Google Maps rejects the key/referrer so users can still type
   useEffect(() => {
+    const restoreInput = () => {
+      setMapsFailed(true);
+      setMapsReady(false);
+      const el = inputRef.current;
+      if (el) {
+        el.disabled = false;
+        el.classList.remove("gm-err-autocomplete");
+        el.style.backgroundImage = "";
+        if (placeholder) {
+          el.placeholder = placeholder;
+        }
+      }
+    };
+
+    const unsubscribe = onGoogleMapsAuthFailure(restoreInput);
+
+    // Watch for Google Maps mutating the input to disabled/gm-err-autocomplete
+    const el = inputRef.current;
+    let observer: MutationObserver | null = null;
+    if (el && typeof MutationObserver !== "undefined") {
+      observer = new MutationObserver(() => {
+        if (el.disabled || el.classList.contains("gm-err-autocomplete")) {
+          restoreInput();
+        }
+      });
+      observer.observe(el, {
+        attributes: true,
+        attributeFilter: ["disabled", "class", "placeholder", "style"],
+      });
+    }
+
+    return () => {
+      unsubscribe();
+      observer?.disconnect();
+    };
+  }, [placeholder]);
+
+  useEffect(() => {
+    if (mapsFailed) return;
     let active = true;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let listener: any = null;
 
     loadGoogleMaps().then((googleObj) => {
-      if (!active || !googleObj?.maps?.places || !inputRef.current) return;
+      if (!active || hasGoogleMapsAuthFailed() || !googleObj?.maps?.places || !inputRef.current) {
+        return;
+      }
 
       setMapsReady(true);
 
@@ -87,7 +135,7 @@ export function LocationAutocompleteInput({
         listener.remove();
       }
     };
-  }, []);
+  }, [mapsFailed]);
 
   return (
     <div className="relative">
@@ -95,6 +143,7 @@ export function LocationAutocompleteInput({
         className={`w-4 h-4 ${iconColorClass} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10`}
       />
       <input
+        key={mapsFailed ? "plain-input" : "places-input"}
         ref={inputRef}
         id={id}
         type="text"
@@ -102,7 +151,7 @@ export function LocationAutocompleteInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && mapsReady) {
+          if (e.key === "Enter" && mapsReady && !mapsFailed) {
             const pacVisible = document.querySelector(".pac-container .pac-item-selected");
             if (pacVisible) {
               e.preventDefault();
