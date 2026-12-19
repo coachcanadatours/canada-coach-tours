@@ -36,6 +36,7 @@ export interface WebsiteEmailOptions {
   html: string;
   replyTo?: string;
   extraCc?: string[];
+  includeDefaultCc?: boolean;
   allowDirectCcFallback?: boolean;
 }
 
@@ -91,7 +92,10 @@ export async function sendWebsiteEmail(
 ): Promise<WebsiteEmailResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const toList = Array.isArray(options.to) ? options.to : [options.to];
-  const ccRecipients = getWebsiteCcEmails(toList, options.extraCc);
+  const includeDefaultCc = options.includeDefaultCc !== false;
+  const ccRecipients = includeDefaultCc
+    ? getWebsiteCcEmails(toList, options.extraCc)
+    : (options.extraCc ?? []).filter((e) => e.trim().length > 0);
 
   if (!apiKey) {
     return {
@@ -344,6 +348,7 @@ export async function sendEnquiryEmails(
       replyTo: data.email,
       subject: adminSubject,
       html: buildAdminHtml(data),
+      includeDefaultCc: true,
       allowDirectCcFallback: true,
     }),
     sendWebsiteEmail({
@@ -351,6 +356,7 @@ export async function sendEnquiryEmails(
       replyTo: dispatchTo,
       subject: customerSubject,
       html: buildCustomerHtml(data),
+      includeDefaultCc: false,
       allowDirectCcFallback: false,
     }),
   ]);
