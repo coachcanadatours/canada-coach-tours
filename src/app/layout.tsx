@@ -52,9 +52,6 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     url: SITE_CONFIG.domain,
   },
-  verification: {
-    google: "LwwMOzG8qmVGPt6MlRp1kYPi-ZabG4bouRWf1dbc6Js",
-  },
   robots: {
     index: true,
     follow: true,
