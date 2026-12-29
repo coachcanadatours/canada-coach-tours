@@ -16,12 +16,19 @@ import {
   Phone,
   Mail,
   Bus,
+  Activity,
+  Eye,
+  Globe,
+  Smartphone,
+  Monitor,
+  BarChart3,
 } from "lucide-react";
 import type {
   DailyEnquiryStats,
   EnquiryRecord,
   EnquiryStatus,
 } from "@/lib/enquiries";
+import type { TrafficSummary } from "@/lib/traffic";
 import { SITE_CONFIG } from "@/data/site";
 
 const STATUS_BADGE_STYLES: Record<EnquiryStatus, string> = {
@@ -43,6 +50,7 @@ export function AdminEnquiriesDashboard() {
   const [loadingData, setLoadingData] = useState(false);
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [stats, setStats] = useState<DailyEnquiryStats | null>(null);
+  const [traffic, setTraffic] = useState<TrafficSummary | null>(null);
   const [firestoreWarning, setFirestoreWarning] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,26 +58,67 @@ export function AdminEnquiriesDashboard() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
-  const fetchEnquiries = useCallback(async (days: number) => {
-    setLoadingData(true);
+  const fetchTraffic = useCallback(async (days: number) => {
     try {
-      const res = await fetch(`/api/enquiries?days=${days}`, { cache: "no-store" });
-      if (res.status === 401) {
-        setAuthenticated(false);
-        return;
-      }
+      const res = await fetch(`/api/traffic?days=${days}`, { cache: "no-store" });
+      if (res.status === 401) return;
       const data = (await res.json()) as {
-        enquiries: EnquiryRecord[];
-        stats: DailyEnquiryStats;
-        firestoreWarning: string | null;
+        traffic?: TrafficSummary;
+        warning?: string | null;
       };
-      setEnquiries(data.enquiries || []);
-      setStats(data.stats || null);
-      setFirestoreWarning(data.firestoreWarning || null);
-    } finally {
-      setLoadingData(false);
+      if (data.traffic) {
+        setTraffic(data.traffic);
+      }
+    } catch {
+      // ignore transient poll failures
     }
   }, []);
+
+  const fetchEnquiries = useCallback(
+    async (days: number) => {
+      setLoadingData(true);
+      try {
+        const [enqRes, trafficRes] = await Promise.all([
+          fetch(`/api/enquiries?days=${days}`, { cache: "no-store" }),
+          fetch(`/api/traffic?days=${days}`, { cache: "no-store" }),
+        ]);
+
+        if (enqRes.status === 401) {
+          setAuthenticated(false);
+          return;
+        }
+        const enqData = (await enqRes.json()) as {
+          enquiries: EnquiryRecord[];
+          stats: DailyEnquiryStats;
+          firestoreWarning: string | null;
+        };
+        setEnquiries(enqData.enquiries || []);
+        setStats(enqData.stats || null);
+        setFirestoreWarning(enqData.firestoreWarning || null);
+
+        if (trafficRes.ok) {
+          const trafficData = (await trafficRes.json()) as {
+            traffic?: TrafficSummary;
+          };
+          if (trafficData.traffic) {
+            setTraffic(trafficData.traffic);
+          }
+        }
+      } finally {
+        setLoadingData(false);
+      }
+    },
+    []
+  );
+
+  // Auto-refresh live visitor count every 20 seconds while dashboard is open
+  useEffect(() => {
+    if (!authenticated) return;
+    const timer = window.setInterval(() => {
+      void fetchTraffic(daysWindow);
+    }, 20_000);
+    return () => window.clearInterval(timer);
+  }, [authenticated, daysWindow, fetchTraffic]);
 
   useEffect(() => {
     async function checkAuth() {
@@ -121,6 +170,7 @@ export function AdminEnquiriesDashboard() {
     setAuthenticated(false);
     setEnquiries([]);
     setStats(null);
+    setTraffic(null);
   }
 
   async function handleStatusChange(id: string, nextStatus: EnquiryStatus) {
@@ -296,6 +346,14 @@ export function AdminEnquiriesDashboard() {
     1,
     ...(stats?.dailySeries.map((b) => b.count) ?? [1])
   );
+  const maxDailyVisitors = Math.max(
+    1,
+    ...(traffic?.dailySeries.map((b) => b.uniqueVisitors) ?? [1])
+  );
+  const conversionRate7d =
+    traffic && traffic.last7DaysVisitors > 0 && stats
+      ? ((stats.last7DaysCount / traffic.last7DaysVisitors) * 100).toFixed(1)
+      : "0.0";
 
   return (
     <section className="py-10 sm:py-14 bg-sand-50 min-h-[80vh]">
@@ -307,11 +365,12 @@ export function AdminEnquiriesDashboard() {
               {SITE_CONFIG.parentCompany} • Live Dispatch Analytics
             </span>
             <h1 className="font-display font-extrabold text-2xl sm:text-3xl mt-1">
-              Daily Enquiries &amp; Quote Tracker
+              Live Traffic &amp; Daily Enquiries Dashboard
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-              Tracking Canadian Eastern Time (Pickering, ON) • Today:{" "}
-              <strong className="text-white">{stats?.torontoToday || "—"}</strong>
+              Canadian Eastern Time (Pickering, ON) • Today:{" "}
+              <strong className="text-white">{stats?.torontoToday || "—"}</strong> • Live count
+              auto-refreshes every 20s
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -370,7 +429,210 @@ service cloud.firestore {
           </div>
         )}
 
-        {/* KPI Cards */}
+        {/* LIVE VISITORS & WEBSITE TRAFFIC OVERVIEW */}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display font-bold text-lg text-navy-900 flex items-center gap-2">
+              <Activity className="w-5 h-5 text-emerald-600" />
+              Live Website Visitors &amp; Traffic (Bot-Filtered)
+            </h2>
+            {traffic?.updatedAtIso && (
+              <span className="text-xs text-slate-500">
+                Active window: last 2 mins • Auto-refreshing
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {/* Live Right Now Card */}
+            <div className="bg-navy-950 text-white rounded-2xl border border-navy-800 p-5 shadow-sm">
+              <div className="flex items-center justify-between text-xs font-semibold text-emerald-300">
+                <span className="inline-flex items-center gap-2">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                  </span>
+                  Live Right Now
+                </span>
+                <Globe className="w-4 h-4 text-emerald-400" />
+              </div>
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                {traffic?.liveNowCount ?? 0}
+              </div>
+              <div className="text-xs text-slate-300 mt-1">
+                {traffic && traffic.livePages.length > 0
+                  ? `Active across ${traffic.livePages.length} page${traffic.livePages.length > 1 ? "s" : ""}`
+                  : "No active sessions in last 2m"}
+              </div>
+            </div>
+
+            {/* Visitors Today */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>Visitors Today</span>
+                <Eye className="w-4 h-4 text-sky-600" />
+              </div>
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">
+                {traffic?.todayVisitors ?? 0}
+              </div>
+              <div className="text-xs text-slate-500 mt-1">
+                {traffic?.todayPageViews ?? 0} page views • Yesterday: {traffic?.yesterdayVisitors ?? 0}
+              </div>
+            </div>
+
+            {/* Last 7 / 30 Days Visitors */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>Visitors (7 Days)</span>
+                <BarChart3 className="w-4 h-4 text-navy-700" />
+              </div>
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">
+                {traffic?.last7DaysVisitors ?? 0}
+              </div>
+              <div className="text-xs text-slate-500 mt-1">
+                30d: {traffic?.last30DaysVisitors ?? 0} • All-time: {traffic?.allTimeVisitors ?? 0}
+              </div>
+            </div>
+
+            {/* Conversion & Device Split */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>7-Day Quote Rate</span>
+                <TrendingUp className="w-4 h-4 text-maple-600" />
+              </div>
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">
+                {conversionRate7d}%
+              </div>
+              <div className="text-xs text-slate-500 mt-1 flex items-center gap-2">
+                <span className="inline-flex items-center gap-1">
+                  <Smartphone className="w-3 h-3" /> {traffic?.mobileSharePct ?? 0}%
+                </span>
+                <span>•</span>
+                <span className="inline-flex items-center gap-1">
+                  <Monitor className="w-3 h-3" /> {traffic?.desktopSharePct ?? 0}%
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Live Active Pages Strip (only shown when people are live) */}
+          {traffic && traffic.livePages.length > 0 && (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3.5 flex flex-wrap items-center gap-2.5 text-xs">
+              <span className="font-bold text-emerald-900 uppercase tracking-wider">
+                Viewing Now:
+              </span>
+              {traffic.livePages.map((lp) => (
+                <span
+                  key={lp.path}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-emerald-200 text-navy-900 font-semibold"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span>{lp.count}</span>
+                  <span className="font-mono text-[11px] text-slate-600">{lp.path}</span>
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Daily Visitors Chart + Top Visited Pages */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 className="font-display font-bold text-lg text-navy-900">
+                    Daily Unique Visitors ({daysWindow} Days)
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Real human sessions per day (Canadian Eastern Time)
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-slate-500">
+                  All-time views: {traffic?.allTimePageViews ?? 0}
+                </span>
+              </div>
+
+              <div className="overflow-x-auto pb-2">
+                <div
+                  className="flex items-end gap-2 h-44 min-w-[520px] pt-5 px-1"
+                  role="img"
+                  aria-label="Daily website visitors bar chart"
+                >
+                  {(traffic?.dailySeries ?? []).map((day) => {
+                    const pct = Math.max(
+                      4,
+                      Math.round((day.uniqueVisitors / maxDailyVisitors) * 100)
+                    );
+                    const isToday = day.dateKey === traffic?.torontoToday;
+                    return (
+                      <div
+                        key={day.dateKey}
+                        title={`${day.label}: ${day.uniqueVisitors} unique visitors (${day.pageViews} page views)`}
+                        className="flex-1 flex flex-col items-center gap-1.5"
+                      >
+                        <span
+                          className={`text-[11px] font-bold ${
+                            day.uniqueVisitors > 0 ? "text-navy-900" : "text-slate-300"
+                          }`}
+                        >
+                          {day.uniqueVisitors}
+                        </span>
+                        <div className="w-full h-28 flex items-end justify-center">
+                          <div
+                            className={`w-full max-w-[28px] rounded-t-lg transition-all ${
+                              isToday
+                                ? "bg-emerald-600"
+                                : day.uniqueVisitors > 0
+                                  ? "bg-sky-600"
+                                  : "bg-slate-200"
+                            }`}
+                            style={{ height: `${day.uniqueVisitors > 0 ? pct : 6}%` }}
+                          />
+                        </div>
+                        <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap">
+                          {day.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-4">
+              <div>
+                <h3 className="font-display font-bold text-lg text-navy-900">
+                  Top Visited Pages ({daysWindow}d)
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Most-viewed routes on coachcanadatours.ca
+                </p>
+                <div className="mt-4 space-y-2.5">
+                  {traffic && traffic.topPages.length > 0 ? (
+                    traffic.topPages.slice(0, 7).map((pg) => (
+                      <div
+                        key={pg.path}
+                        className="flex items-center justify-between gap-2 text-xs sm:text-sm"
+                      >
+                        <span className="font-mono text-xs text-slate-700 truncate">
+                          {pg.path}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-sand-50 border border-slate-200 font-bold text-navy-900 shrink-0 text-xs">
+                          {pg.views}
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-xs text-slate-400">
+                      Page traffic will populate automatically as visitors browse the site.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* KPI Cards (Enquiries) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500">

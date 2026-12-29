@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StickyMobileQuoteBar } from "@/components/StickyMobileQuoteBar";
 import { AnalyticsClickTracker } from "@/components/AnalyticsClickTracker";
+import { VisitorTracker } from "@/components/VisitorTracker";
 import { JsonLd } from "@/components/JsonLd";
 import { buildLocalBusinessSchema } from "@/lib/seo";
 import { SITE_CONFIG } from "@/data/site";
@@ -110,6 +111,7 @@ export default function RootLayout({
         />
         <JsonLd data={buildLocalBusinessSchema()} />
         <AnalyticsClickTracker />
+        <VisitorTracker />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
