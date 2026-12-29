@@ -305,17 +305,41 @@ export function GoogleMapWidget(props: GoogleMapWidgetProps) {
               }
             } else {
               renderer.setMap(null);
-              const p1 =
+              const geocodeAddress = (addr: string): Promise<LatLngPoint | null> =>
+                new Promise((resolve) => {
+                  if (!addr) {
+                    resolve(null);
+                    return;
+                  }
+                  const geocoder = new googleObj.maps.Geocoder();
+                  geocoder.geocode(
+                    { address: addr, componentRestrictions: { country: "CA" } },
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    (results: any[], geoStatus: string) => {
+                      const loc = results?.[0]?.geometry?.location;
+                      if (geoStatus === "OK" && loc) {
+                        resolve({ lat: loc.lat(), lng: loc.lng() });
+                      } else {
+                        resolve(null);
+                      }
+                    }
+                  );
+                });
+
+              const p1Promise =
                 originLat !== undefined && originLng !== undefined
-                  ? { lat: originLat, lng: originLng }
-                  : null;
-              const p2 =
+                  ? Promise.resolve({ lat: originLat, lng: originLng })
+                  : geocodeAddress(originLabel);
+              const p2Promise =
                 destLat !== undefined && destLng !== undefined
-                  ? { lat: destLat, lng: destLng }
-                  : null;
-              if (p1 || p2) {
-                drawFallbackMarkers(p1, p2);
-              }
+                  ? Promise.resolve({ lat: destLat, lng: destLng })
+                  : geocodeAddress(destinationLabel);
+
+              Promise.all([p1Promise, p2Promise]).then(([p1, p2]) => {
+                if (p1 || p2) {
+                  drawFallbackMarkers(p1, p2);
+                }
+              });
             }
           }
         );

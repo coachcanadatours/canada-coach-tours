@@ -2,8 +2,9 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Calendar, Users, ArrowRight, ShieldCheck } from "lucide-react";
+import { Calendar, Users, ArrowRight, ShieldCheck, Clock } from "lucide-react";
 import { LocationAutocompleteInput } from "@/components/LocationAutocompleteInput";
+import { trackEvent } from "@/lib/analytics";
 
 export function QuickQuoteHeroForm({
   defaultPickup = "",
@@ -20,11 +21,24 @@ export function QuickQuoteHeroForm({
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    const cleanPickup = pickup.trim();
+    const cleanDest = destination.trim();
     const params = new URLSearchParams();
-    if (pickup.trim()) params.set("pickup", pickup.trim());
-    if (destination.trim()) params.set("destination", destination.trim());
+    if (cleanPickup) params.set("pickup", cleanPickup);
+    if (cleanDest) params.set("destination", cleanDest);
     if (date) params.set("date", date);
     if (passengers) params.set("passengers", passengers);
+    if (cleanPickup && cleanDest) {
+      params.set("fasttrack", "1");
+    }
+
+    trackEvent("hero_quote_started", {
+      pickup: cleanPickup,
+      destination: cleanDest,
+      passengers: Number(passengers) || 45,
+      has_date: Boolean(date),
+    });
+
     router.push(`/quote?${params.toString()}`);
   }
 
@@ -33,16 +47,17 @@ export function QuickQuoteHeroForm({
       onSubmit={handleSubmit}
       className="bg-white rounded-2xl shadow-2xl border border-slate-200/80 p-5 sm:p-6 text-left"
     >
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between gap-2 mb-4">
         <div>
           <h2 className="font-display font-bold text-lg sm:text-xl text-navy-900">
             Get Your Free Charter Quote
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Fast custom Canadian quotes • Zero obligation
+          <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            Custom Canadian quote in ~15 mins • Zero obligation
           </p>
         </div>
-        <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+        <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0">
           <ShieldCheck className="w-3.5 h-3.5" />
           24/7 Dispatch
         </span>
@@ -54,14 +69,14 @@ export function QuickQuoteHeroForm({
             htmlFor="hero-pickup"
             className="block text-xs font-semibold text-slate-700 mb-1"
           >
-            Pickup City or Airport
+            Pickup City or Airport *
           </label>
           <LocationAutocompleteInput
             id="hero-pickup"
             required
             value={pickup}
             onChange={setPickup}
-            placeholder="e.g. Toronto Pearson (YYZ)"
+            placeholder="Toronto Pearson (YYZ)"
             iconColorClass="text-slate-400"
           />
         </div>
@@ -71,14 +86,14 @@ export function QuickQuoteHeroForm({
             htmlFor="hero-destination"
             className="block text-xs font-semibold text-slate-700 mb-1"
           >
-            Destination
+            Destination *
           </label>
           <LocationAutocompleteInput
             id="hero-destination"
             required
             value={destination}
             onChange={setDestination}
-            placeholder="e.g. Niagara Falls / Banff"
+            placeholder="Niagara Falls / Banff"
             iconColorClass="text-maple-600"
           />
         </div>
@@ -88,14 +103,13 @@ export function QuickQuoteHeroForm({
             htmlFor="hero-date"
             className="block text-xs font-semibold text-slate-700 mb-1"
           >
-            Departure Date
+            Departure Date <span className="font-normal text-slate-400">(Optional)</span>
           </label>
           <div className="relative">
             <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="hero-date"
               type="date"
-              required
               value={date}
               onChange={(e) => setDate(e.target.value)}
               className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
@@ -108,7 +122,7 @@ export function QuickQuoteHeroForm({
             htmlFor="hero-passengers"
             className="block text-xs font-semibold text-slate-700 mb-1"
           >
-            Passenger Count
+            Passenger Count *
           </label>
           <div className="relative">
             <Users className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -131,12 +145,12 @@ export function QuickQuoteHeroForm({
         type="submit"
         className="mt-4 w-full py-3.5 px-5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
       >
-        Continue to Custom Quote
+        Get My Free Custom Quote
         <ArrowRight className="w-4 h-4" />
       </button>
 
       <p className="text-[11px] text-slate-500 text-center mt-2.5">
-        Serving Toronto, Pickering, Ottawa, Montreal, Quebec City, Vancouver, Whistler, Calgary &amp; Banff.
+        No credit card required • Instant dispatch across Ontario, Quebec, BC &amp; Alberta.
       </p>
     </form>
   );

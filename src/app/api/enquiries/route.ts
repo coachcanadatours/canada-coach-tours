@@ -65,9 +65,13 @@ export async function POST(req: Request) {
     const parsed = CreateEnquirySchema.safeParse(body);
 
     if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0];
+      const fieldName = firstIssue?.path?.[0] ? String(firstIssue.path[0]) : "required field";
       metric("enquiries.submitted", 1, { outcome: "invalid_input" });
       return NextResponse.json(
-        { error: "Please check all required quote fields and try again." },
+        {
+          error: `Please check your ${fieldName} and try again (or call (416) 444-3000).`,
+        },
         { status: 400 }
       );
     }

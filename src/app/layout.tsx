@@ -5,6 +5,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StickyMobileQuoteBar } from "@/components/StickyMobileQuoteBar";
+import { AnalyticsClickTracker } from "@/components/AnalyticsClickTracker";
 import { JsonLd } from "@/components/JsonLd";
 import { buildLocalBusinessSchema } from "@/lib/seo";
 import { SITE_CONFIG } from "@/data/site";
@@ -108,6 +109,7 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ6S6R92"
         />
         <JsonLd data={buildLocalBusinessSchema()} />
+        <AnalyticsClickTracker />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

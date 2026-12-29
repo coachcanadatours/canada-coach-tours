@@ -16,6 +16,7 @@ import {
   Snowflake,
 } from "lucide-react";
 import type { VehicleRecommendation } from "@/lib/vehicleRecommender";
+import { trackEvent } from "@/lib/analytics";
 
 const EXAMPLE_PROMPTS = [
   {
@@ -77,6 +78,11 @@ export function AiVehicleRecommender() {
         throw new Error(data.error || "Could not analyze trip right now.");
       }
       setResult(data);
+      trackEvent("ai_fleet_recommended", {
+        vehicle_slug: data.recommendation.recommendedVehicle.slug,
+        passengers: data.recommendation.parsed.totalPassengers,
+        upgraded: data.recommendation.upgradedForCargoOrNeeds,
+      });
     } catch (err) {
       setError(
         err instanceof Error

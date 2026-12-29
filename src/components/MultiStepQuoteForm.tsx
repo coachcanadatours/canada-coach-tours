@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, FormEvent } from "react";
+import { useState, useMemo, useEffect, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
@@ -13,12 +13,20 @@ import {
   Sparkles,
   Loader2,
   ArrowLeftRight,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
+  AlertCircle,
+  Clock,
+  ShieldCheck,
+  Pencil,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { FLEET_VEHICLES } from "@/data/fleet";
 import { LocationAutocompleteInput } from "@/components/LocationAutocompleteInput";
 import { GoogleMapWidget } from "@/components/GoogleMapWidget";
 import type { LatLngPoint } from "@/lib/googleMaps";
+import { trackEvent } from "@/lib/analytics";
 
 const TRIP_TYPES = [
   "Corporate Event / Conference",
@@ -43,9 +51,21 @@ const AMENITY_OPTIONS = [
 export function MultiStepQuoteForm() {
   const searchParams = useSearchParams();
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const initialPickup = searchParams.get("pickup") || "";
+  const initialDestination = searchParams.get("destination") || "";
+  const isFastTrack =
+    searchParams.get("fasttrack") === "1" &&
+    initialPickup.trim().length > 0 &&
+    initialDestination.trim().length > 0;
+
+  const [step, setStep] = useState<1 | 2>(isFastTrack ? 2 : 1);
+  const [showCoachOptions, setShowCoachOptions] = useState(
+    Boolean(searchParams.get("fleet") || searchParams.get("amenities"))
+  );
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [stepError, setStepError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Step 1 fields
   const [tripType, setTripType] = useState(
@@ -54,10 +74,8 @@ export function MultiStepQuoteForm() {
   const [tripMode, setTripMode] = useState<"roundtrip" | "oneway" | "multiday">(
     "roundtrip"
   );
-  const [pickup, setPickup] = useState(searchParams.get("pickup") || "");
-  const [destination, setDestination] = useState(
-    searchParams.get("destination") || ""
-  );
+  const [pickup, setPickup] = useState(initialPickup);
+  const [destination, setDestination] = useState(initialDestination);
   const [pickupCoords, setPickupCoords] = useState<LatLngPoint | null>(null);
   const [destinationCoords, setDestinationCoords] = useState<LatLngPoint | null>(null);
   const [departureDate, setDepartureDate] = useState(
@@ -68,7 +86,7 @@ export function MultiStepQuoteForm() {
     Number(searchParams.get("passengers")) || 40
   );
 
-  // Step 2 fields
+  // Coach & amenities
   const [selectedFleetSlug, setSelectedFleetSlug] = useState(
     searchParams.get("fleet") || ""
   );
@@ -81,12 +99,19 @@ export function MultiStepQuoteForm() {
     return ["wifi", "power"];
   });
 
-  // Step 3 fields
+  // Step 2 fields (Contact)
   const [fullName, setFullName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState(searchParams.get("notes") || "");
+
+  useEffect(() => {
+    trackEvent("quote_step_view", {
+      step,
+      fast_track: isFastTrack,
+    });
+  }, [step, isFastTrack]);
 
   const recommendedFleet = useMemo(() => {
     if (amenities.includes("wheelchair")) {
@@ -119,10 +144,39 @@ export function MultiStepQuoteForm() {
     );
   }
 
+  function handleContinueToContact() {
+    if (!pickup.trim() || !destination.trim()) {
+      setStepError("Please enter both a pickup location and a destination to continue.");
+      return;
+    }
+    setStepError(null);
+    setStep(2);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    setSubmitError(null);
+
+    if (!pickup.trim() || !destination.trim()) {
+      setStep(1);
+      setStepError("Please enter both your pickup location and destination.");
+      return;
+    }
+    if (!fullName.trim()) {
+      setSubmitError("Please enter your full name.");
+      return;
+    }
+    if (!email.trim() || !email.includes("@")) {
+      setSubmitError("Please enter a valid email address so we can send your quote.");
+      return;
+    }
+    if (phone.replace(/\D/g, "").length < 7) {
+      setSubmitError("Please enter a valid phone number (at least 7 digits).");
+      return;
+    }
+
     setSubmitting(true);
-    const fallbackCode = `CCT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
       const res = await fetch("/api/enquiries", {
@@ -131,8 +185,8 @@ export function MultiStepQuoteForm() {
         body: JSON.stringify({
           tripType,
           tripMode,
-          pickup,
-          destination,
+          pickup: pickup.trim(),
+          destination: destination.trim(),
           departureDate,
           returnDate: tripMode === "oneway" ? null : returnDate || null,
           passengers,
@@ -140,19 +194,43 @@ export function MultiStepQuoteForm() {
           vehicleName: activeFleet.name,
           estimatedCoaches,
           amenities,
-          fullName,
-          organization: organization || null,
-          email,
-          phone,
-          notes: notes || null,
+          fullName: fullName.trim(),
+          organization: organization.trim() || null,
+          email: email.trim(),
+          phone: phone.trim(),
+          notes: notes.trim() || null,
         }),
       });
+
       const data = (await res.json().catch(() => null)) as
-        | { referenceNumber?: string }
+        | { ok?: boolean; referenceNumber?: string; error?: string }
         | null;
-      setSubmittedRef(data?.referenceNumber || fallbackCode);
+
+      if (!res.ok || !data?.ok || !data.referenceNumber) {
+        const msg =
+          data?.error ||
+          "We could not submit your quote right now. Please check your details or call (416) 444-3000.";
+        setSubmitError(msg);
+        trackEvent("quote_submit_error", {
+          status: res.status,
+          error: msg.slice(0, 100),
+        });
+        return;
+      }
+
+      setSubmittedRef(data.referenceNumber);
+      trackEvent("quote_submitted", {
+        reference_number: data.referenceNumber,
+        trip_type: tripType,
+        passengers,
+        vehicle_slug: activeFleet.slug,
+        estimated_coaches: estimatedCoaches,
+      });
     } catch {
-      setSubmittedRef(fallbackCode);
+      const msg =
+        "Network error while sending your quote. Please try again or call (416) 444-3000.";
+      setSubmitError(msg);
+      trackEvent("quote_submit_error", { error: "network_error" });
     } finally {
       setSubmitting(false);
     }
@@ -226,26 +304,26 @@ export function MultiStepQuoteForm() {
 
   return (
     <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
-      {/* Stepper Header */}
-      <div className="bg-navy-900 px-6 sm:px-8 py-5 text-white">
-        <div className="flex items-center justify-between gap-2 max-w-2xl mx-auto">
+      {/* Compact 2-Step Stepper Header */}
+      <div className="bg-navy-900 px-5 sm:px-8 py-4 text-white">
+        <div className="flex items-center justify-center gap-6 sm:gap-12">
           {[
-            { num: 1, label: "Trip Itinerary" },
-            { num: 2, label: "Coach & Amenities" },
-            { num: 3, label: "Contact Details" },
+            { num: 1, label: "Trip & Coach" },
+            { num: 2, label: "Contact Details" },
           ].map((s) => (
             <button
               key={s.num}
               type="button"
               onClick={() => {
-                if (s.num < step) setStep(s.num as 1 | 2 | 3);
+                if (s.num === 1) setStep(1);
+                if (s.num === 2 && pickup.trim() && destination.trim()) setStep(2);
               }}
-              className={`flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors ${
+              className={`flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 step === s.num
                   ? "text-white"
                   : step > s.num
-                    ? "text-emerald-400 cursor-pointer"
-                    : "text-slate-400 cursor-default"
+                    ? "text-emerald-400"
+                    : "text-slate-400"
               }`}
             >
               <span
@@ -259,14 +337,14 @@ export function MultiStepQuoteForm() {
               >
                 {step > s.num ? "✓" : s.num}
               </span>
-              <span className="hidden sm:inline">{s.label}</span>
+              <span>{s.label}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="p-6 sm:p-8">
-        {/* STEP 1 */}
+      <form onSubmit={handleSubmit} className="p-5 sm:p-8" noValidate>
+        {/* STEP 1: TRIP + AUTO-MATCHED COACH */}
         {step === 1 && (
           <div className="space-y-6">
             <div>
@@ -274,57 +352,16 @@ export function MultiStepQuoteForm() {
                 Step 1: Tell Us About Your Canadian Trip
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                Provide your pickup, destination, dates, and headcount so we can match the right
-                licensed vehicle.
+                Enter your route and headcount—we automatically match the right licensed vehicle.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Service / Event Type
-                </label>
-                <select
-                  value={tripType}
-                  onChange={(e) => setTripType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 bg-white focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                >
-                  {TRIP_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
+            {stepError && (
+              <div className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
+                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <span>{stepError}</span>
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Trip Format
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: "roundtrip", label: "Round-Trip" },
-                    { id: "oneway", label: "One-Way" },
-                    { id: "multiday", label: "Multi-Day" },
-                  ].map((mode) => (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      onClick={() =>
-                        setTripMode(mode.id as "roundtrip" | "oneway" | "multiday")
-                      }
-                      className={`py-2.5 px-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                        tripMode === mode.id
-                          ? "bg-navy-900 text-white border-navy-900"
-                          : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
-                      }`}
-                    >
-                      {mode.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+            )}
 
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
@@ -338,6 +375,7 @@ export function MultiStepQuoteForm() {
                     onChange={(val) => {
                       setPickup(val);
                       if (!val) setPickupCoords(null);
+                      if (stepError) setStepError(null);
                     }}
                     onSelectPlace={(place) => {
                       setPickup(place.address);
@@ -347,7 +385,7 @@ export function MultiStepQuoteForm() {
                           : null
                       );
                     }}
-                    placeholder="Search any Canadian address, hotel or airport (YYZ, YUL, YVR)"
+                    placeholder="Toronto Pearson (YYZ) or address"
                     iconColorClass="text-slate-400"
                   />
                 </div>
@@ -355,7 +393,7 @@ export function MultiStepQuoteForm() {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                      Drop-Off / Primary Destination *
+                      Drop-Off / Destination *
                     </label>
                     {(pickup || destination) && (
                       <button
@@ -379,6 +417,7 @@ export function MultiStepQuoteForm() {
                     onChange={(val) => {
                       setDestination(val);
                       if (!val) setDestinationCoords(null);
+                      if (stepError) setStepError(null);
                     }}
                     onSelectPlace={(place) => {
                       setDestination(place.address);
@@ -388,10 +427,205 @@ export function MultiStepQuoteForm() {
                           : null
                       );
                     }}
-                    placeholder="Search Niagara-on-the-Lake, Banff, Old Montreal, or venue"
+                    placeholder="Niagara Falls, Banff, Old Montreal"
                     iconColorClass="text-maple-600"
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Departure Date <span className="normal-case font-normal text-slate-400">(Optional)</span>
+                  </label>
+                  <div className="relative">
+                    <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="date"
+                      value={departureDate}
+                      onChange={(e) => setDepartureDate(e.target.value)}
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                    />
+                  </div>
+                </div>
+
+                {tripMode !== "oneway" && (
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                      Return Date <span className="normal-case font-normal text-slate-400">(Optional)</span>
+                    </label>
+                    <div className="relative">
+                      <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="date"
+                        value={returnDate}
+                        onChange={(e) => setReturnDate(e.target.value)}
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Passengers *
+                  </label>
+                  <div className="relative">
+                    <Users className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="number"
+                      min={1}
+                      max={5000}
+                      required
+                      value={passengers}
+                      onChange={(e) => setPassengers(Math.max(1, Number(e.target.value) || 1))}
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Service / Event Type
+                  </label>
+                  <select
+                    value={tripType}
+                    onChange={(e) => setTripType(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 bg-white focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                  >
+                    {TRIP_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Trip Format
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { id: "roundtrip", label: "Round-Trip" },
+                      { id: "oneway", label: "One-Way" },
+                      { id: "multiday", label: "Multi-Day" },
+                    ].map((mode) => (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() =>
+                          setTripMode(mode.id as "roundtrip" | "oneway" | "multiday")
+                        }
+                        className={`py-2.5 px-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                          tripMode === mode.id
+                            ? "bg-navy-900 text-white border-navy-900"
+                            : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Auto-Matched Fleet Summary + Optional Expandable Selector */}
+              <div className="rounded-2xl border border-slate-200 bg-sand-50/70 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                      <Bus className="w-4 h-4 text-maple-500" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1">
+                        <Sparkles className="w-3 h-3" /> Auto-Matched Fleet for {passengers} Guests
+                      </div>
+                      <div className="font-display font-bold text-sm text-navy-900 truncate">
+                        {estimatedCoaches} × {activeFleet.name}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowCoachOptions((v) => !v)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-navy-900 hover:bg-slate-50 cursor-pointer shrink-0"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-maple-600" />
+                    {showCoachOptions ? "Hide Options" : "Customize Fleet"}
+                    {showCoachOptions ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {showCoachOptions && (
+                  <div className="pt-3 border-t border-slate-200 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {FLEET_VEHICLES.map((vehicle) => {
+                        const isSelected = activeFleet.slug === vehicle.slug;
+                        const isRec = recommendedFleet.slug === vehicle.slug;
+                        return (
+                          <button
+                            key={vehicle.slug}
+                            type="button"
+                            onClick={() => setSelectedFleetSlug(vehicle.slug)}
+                            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              isSelected
+                                ? "border-maple-600 bg-white ring-2 ring-maple-600/20"
+                                : "border-slate-200 hover:border-slate-300 bg-white"
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="font-display font-bold text-xs sm:text-sm text-navy-900">
+                                {vehicle.name}
+                              </div>
+                              {isRec && (
+                                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+                                  Best Match
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-xs text-slate-500 mt-1">{vehicle.capacity}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2">
+                        Amenities &amp; Driver Preferences
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {AMENITY_OPTIONS.map((opt) => {
+                          const checked = amenities.includes(opt.id);
+                          return (
+                            <label
+                              key={opt.id}
+                              className={`flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs sm:text-sm transition-colors ${
+                                checked
+                                  ? "border-navy-900 bg-white"
+                                  : "border-slate-200 bg-white/70 hover:bg-white"
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleAmenity(opt.id)}
+                                className="w-4 h-4 accent-maple-600 rounded"
+                              />
+                              <span className="font-medium text-navy-900">{opt.label}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <GoogleMapWidget
@@ -401,7 +635,7 @@ export function MultiStepQuoteForm() {
                 originCoords={pickupCoords}
                 destinationCoords={destinationCoords}
                 interactivePick
-                heightClass="h-56 sm:h-64"
+                heightClass="h-52 sm:h-60"
                 onPickOrigin={(place) => {
                   setPickup(place.address);
                   if (place.lat !== undefined && place.lng !== undefined) {
@@ -417,172 +651,11 @@ export function MultiStepQuoteForm() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Departure Date *
-                </label>
-                <div className="relative">
-                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="date"
-                    required
-                    value={departureDate}
-                    onChange={(e) => setDepartureDate(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                  />
-                </div>
-              </div>
-
-              {tripMode !== "oneway" && (
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                    Return Date
-                  </label>
-                  <div className="relative">
-                    <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="date"
-                      value={returnDate}
-                      onChange={(e) => setReturnDate(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                    />
-                  </div>
-                </div>
-              )}
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Estimated Passengers *
-                </label>
-                <div className="relative">
-                  <Users className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="number"
-                    min={1}
-                    max={5000}
-                    required
-                    value={passengers}
-                    onChange={(e) => setPassengers(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                  />
-                </div>
-              </div>
-            </div>
-
             <div className="pt-2 flex justify-end">
               <button
                 type="button"
-                onClick={() => {
-                  if (!pickup.trim() || !destination.trim()) {
-                    alert("Please enter both a pickup location and a destination to continue.");
-                    return;
-                  }
-                  setStep(2);
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold shadow-sm transition-colors cursor-pointer"
-              >
-                Next: Select Coach &amp; Amenities
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2 */}
-        {step === 2 && (
-          <div className="space-y-6">
-            <div>
-              <h2 className="font-display font-bold text-xl sm:text-2xl text-navy-900">
-                Step 2: Preferred Vehicle &amp; Onboard Amenities
-              </h2>
-              <p className="text-sm text-slate-500 mt-1">
-                Based on <strong>{passengers} travellers</strong>, we recommend{" "}
-                <strong className="text-navy-900">
-                  {estimatedCoaches} × {recommendedFleet.name}
-                </strong>
-                . You can customize your preference below.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {FLEET_VEHICLES.map((vehicle) => {
-                const isSelected = activeFleet.slug === vehicle.slug;
-                const isRec = recommendedFleet.slug === vehicle.slug;
-                return (
-                  <button
-                    key={vehicle.slug}
-                    type="button"
-                    onClick={() => setSelectedFleetSlug(vehicle.slug)}
-                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? "border-maple-600 bg-maple-50/40 ring-2 ring-maple-600/20"
-                        : "border-slate-200 hover:border-slate-300 bg-white"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="font-display font-bold text-sm text-navy-900 flex items-center gap-1.5">
-                        <Bus className="w-4 h-4 text-maple-600 shrink-0" />
-                        {vehicle.name}
-                      </div>
-                      {isRec && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
-                          <Sparkles className="w-3 h-3" /> Best Match
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xs text-slate-500 mt-1.5">
-                      {vehicle.capacity} • {vehicle.quoteBadge}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2.5">
-                Amenities &amp; Driver Preferences Needed
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {AMENITY_OPTIONS.map((opt) => {
-                  const checked = amenities.includes(opt.id);
-                  return (
-                    <label
-                      key={opt.id}
-                      className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
-                        checked
-                          ? "border-navy-900 bg-slate-50"
-                          : "border-slate-200 hover:bg-slate-50/50"
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleAmenity(opt.id)}
-                        className="w-4 h-4 accent-maple-600 rounded"
-                      />
-                      <span className="text-sm font-medium text-navy-900">
-                        {opt.label}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back
-              </button>
-              <button
-                type="button"
-                onClick={() => setStep(3)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold shadow-sm transition-colors cursor-pointer"
+                onClick={handleContinueToContact}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-semibold text-sm sm:text-base shadow-md transition-colors cursor-pointer whitespace-nowrap"
               >
                 Next: Contact Details
                 <ArrowRight className="w-4 h-4" />
@@ -591,17 +664,48 @@ export function MultiStepQuoteForm() {
           </div>
         )}
 
-        {/* STEP 3 */}
-        {step === 3 && (
+        {/* STEP 2: CONTACT DETAILS & INSTANT SUBMIT */}
+        {step === 2 && (
           <div className="space-y-6">
+            {/* Editable Trip Summary Banner (especially helpful on Fast-Track from Hero!) */}
+            <div className="rounded-2xl bg-sand-50 border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5 text-xs sm:text-sm min-w-0">
+                <div className="font-display font-bold text-navy-900">
+                  {pickup || "Origin TBD"} → {destination || "Destination TBD"}
+                </div>
+                <div className="text-slate-600">
+                  {passengers} passengers •{" "}
+                  <strong className="text-navy-900">
+                    {estimatedCoaches} × {activeFleet.shortName}
+                  </strong>
+                  {departureDate ? ` • ${departureDate}` : " • Flexible date"}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-navy-900 hover:bg-slate-50 cursor-pointer shrink-0"
+              >
+                <Pencil className="w-3.5 h-3.5 text-maple-600" />
+                Edit Trip / Coach
+              </button>
+            </div>
+
             <div>
               <h2 className="font-display font-bold text-xl sm:text-2xl text-navy-900">
-                Step 3: Where Should We Send Your Custom Quote?
+                Almost Done! Where Should We Send Your Free Quote?
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                We respect Canadian privacy standards (PIPEDA). No spam—only your tailored quote.
+                Our Pickering dispatch team responds in ~15 minutes. No credit card, no spam (PIPEDA compliant).
               </p>
             </div>
+
+            {submitError && (
+              <div className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
+                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <span>{submitError}</span>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -612,35 +716,11 @@ export function MultiStepQuoteForm() {
                   type="text"
                   required
                   value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  onChange={(e) => {
+                    setFullName(e.target.value);
+                    if (submitError) setSubmitError(null);
+                  }}
                   placeholder="Alex Tremblay"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Company, School or Team (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={organization}
-                  onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="e.g. Toronto Tech Summit / U15 AAA Hockey"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@company.ca"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
                 />
               </div>
@@ -653,8 +733,41 @@ export function MultiStepQuoteForm() {
                   type="tel"
                   required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="(416) 444-3000"
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (submitError) setSubmitError(null);
+                  }}
+                  placeholder="(416) 555-0199"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (submitError) setSubmitError(null);
+                  }}
+                  placeholder="alex@company.ca"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Company, School or Team <span className="normal-case font-normal text-slate-400">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={organization}
+                  onChange={(e) => setOrganization(e.target.value)}
+                  placeholder="Company, school or team name"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
                 />
               </div>
@@ -662,33 +775,34 @@ export function MultiStepQuoteForm() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Additional Stops, Flight Numbers or Notes
+                Stops, Flight Numbers or Gear Notes <span className="normal-case font-normal text-slate-400">(Optional)</span>
               </label>
               <textarea
-                rows={3}
+                rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Share pickup times, flight numbers (YYZ/YUL/YVR/YYC), hotel stops, or ski/hockey gear count..."
+                placeholder="Pickup time, flight number (YYZ/YUL/YVR), hotel stops, hockey bags or skis..."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-maple-600/30 focus:border-maple-600"
               />
             </div>
 
-            <div className="bg-sand-50 rounded-2xl p-4 border border-slate-200 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
-              <span className="text-slate-600">
-                Summary:{" "}
-                <strong className="text-navy-900">
-                  {estimatedCoaches} × {activeFleet.shortName}
-                </strong>{" "}
-                for {passengers} passengers ({pickup} → {destination})
+            {/* Fast-Response Trust Strip */}
+            <div className="rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900">
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
+                Free custom quote in ~15 mins
               </span>
-              <span className="font-bold text-maple-600">Custom Quote</span>
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                No credit card • Zero obligation • CVOR &amp; NSC licensed
+              </span>
             </div>
 
-            <div className="pt-2 flex items-center justify-between gap-4">
+            <div className="pt-1 flex items-center justify-between gap-3">
               <button
                 type="button"
-                onClick={() => setStep(2)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer"
+                onClick={() => setStep(1)}
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back
@@ -696,12 +810,12 @@ export function MultiStepQuoteForm() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 disabled:opacity-70 text-white font-semibold shadow-md transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 disabled:opacity-70 text-white font-semibold text-sm sm:text-base shadow-md transition-colors cursor-pointer whitespace-nowrap"
               >
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending Request...
+                    Sending...
                   </>
                 ) : (
                   <>

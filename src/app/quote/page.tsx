@@ -35,8 +35,8 @@ export default function QuotePage() {
             Request Your Free Canadian Charter Bus Quote
           </h1>
           <p className="text-slate-300 mt-3 text-base sm:text-lg max-w-2xl">
-            Complete the quick 3-step planner below to receive a customized quote from our licensed
-            Canadian dispatch team—or call {SITE_CONFIG.phoneDisplay} right now.
+            Complete the quick 2-step planner below to receive a custom Canadian quote in ~15
+            minutes—or call {SITE_CONFIG.phoneDisplay} right now.
           </p>
         </div>
       </section>
